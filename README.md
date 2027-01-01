@@ -47,18 +47,35 @@ import { riffdbAdapter } from "@riffdb/better-auth";
 
 const driver = await DriverApplicationTransport.connectFromEnv();
 
+// Fixed UUID for your application's RiffDB tenant partition.
+// This is NOT a Better Auth `organization()` plugin organization ID.
+const applicationTenantId = "018f5f7e-7b0c-7d9a-8f14-77f42f53c851";
+
 export const auth = betterAuth({
   database: riffdbAdapter({
     driver,
-    organizationId: "018f5f7e-7b0c-7d9a-8f14-77f42f53c851",
+    organizationId: applicationTenantId,
   }),
   advanced: { database: { generateId: "uuid" } },
   emailAndPassword: { enabled: true },
 });
 ```
 
+> **Important: Application tenant partition vs. Better Auth organizations**
+>
+> `riffdbAdapter({ organizationId })` is the **RiffDB application tenant
+> partition** that scopes all Better Auth tables for this deployment. It is a
+> separate concept from the Better Auth `organization()` plugin's
+> `organizationId`, which identifies an end-user workspace/organization created
+> *inside* that partition:
+>
+> | Identifier | Owned by | What it scopes |
+> |---|---|---|
+> | `riffdbAdapter({ organizationId })` | Your application deployment (RiffDB partition key) | Every Better Auth record (`user`, `session`, `account`, `verification`, and plugin records) in this RiffDB tenant partition. Set once per tenant deployment (even if you never enable the `organization()` plugin). |
+> | Better Auth `organization()` plugin `organizationId` | Better Auth runtime (`organization` / `member` / `invitation` models) | Individual end-user workspaces or customer organizations stored *within* the RiffDB tenant partition. |
+
 The caller owns the RiffDB driver connection and application-defined
-organization ID. TypeScript applications connect through the local
+tenant partition UUID (`organizationId`). TypeScript applications connect through the local
 `riffdb-driverd` Unix-domain socket rather than opening direct remote TLS or
 bearer-file connections. `DriverApplicationTransport.connectFromEnv()` reads
 `RIFFDB_DRIVER_SOCKET` and the deployed application handshake identity emitted

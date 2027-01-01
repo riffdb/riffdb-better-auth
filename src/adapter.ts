@@ -112,6 +112,11 @@ export class RiffDBBetterAuthCallError extends Error {
 
 export interface RiffDBBetterAuthAdapterConfig {
   readonly driver: DriverApplicationTransport;
+  /**
+   * Application-defined RiffDB tenant partition UUID scoping all Better Auth
+   * records for this deployment. Separate from any Better Auth
+   * `organization()` plugin organization ID stored inside that partition.
+   */
   readonly organizationId: string;
   readonly commandAttemptBudget?: number;
   readonly debugLogs?: DBAdapterDebugLogOption;
