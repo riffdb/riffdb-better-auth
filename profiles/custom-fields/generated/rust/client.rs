@@ -6,7 +6,7 @@ pub use riffdb_client_rust::QueryOptions;
 use riffdb_client_rust::v1::value::Kind as WireKind;
 
 use riffdb_client_rust::app_v1;
-pub const QUERY_MODULE_HASH: [u8; 32] = [0x82, 0xe7, 0xe0, 0x0e, 0xa2, 0x4c, 0xe3, 0x0f, 0x4e, 0x68, 0xd5, 0x4a, 0x7c, 0xed, 0xc4, 0x4d, 0xa6, 0x61, 0x88, 0xf7, 0x6d, 0xb8, 0x2e, 0x0f, 0xab, 0x89, 0x70, 0x6d, 0x71, 0xd8, 0xb6, 0x99];
+pub const QUERY_MODULE_HASH: [u8; 32] = [0x6b, 0xd4, 0x46, 0xc8, 0x68, 0x6d, 0xef, 0x5f, 0xc2, 0xdf, 0xe0, 0x74, 0x50, 0x7d, 0x75, 0xbe, 0x3b, 0x4b, 0x92, 0xe2, 0x1c, 0x13, 0x8a, 0x4d, 0xf1, 0x88, 0x2a, 0xb6, 0x94, 0x9b, 0xa3, 0x74];
 pub const CONTRACT_LINEAGE: &str = "BetterAuthCustomFields";
 pub const CONTRACT_VERSION: u64 = 1;
 
@@ -635,7 +635,7 @@ impl AdminUsersEmailContainsImageAscResult {
     }
 }
 
-pub const ADMIN_USERS_EMAIL_CONTAINS_IMAGE_ASC_QUERY_PLAN_HASH: [u8; 32] = [0x54, 0xf8, 0x61, 0xd0, 0x4e, 0x1c, 0xa2, 0xb3, 0xcf, 0xde, 0x74, 0x0a, 0x09, 0x8c, 0x75, 0x77, 0x58, 0x82, 0x23, 0xa2, 0x55, 0x2c, 0x73, 0x3f, 0xb6, 0xc9, 0xc2, 0x7e, 0x57, 0x0d, 0x32, 0xc8];
+pub const ADMIN_USERS_EMAIL_CONTAINS_IMAGE_ASC_QUERY_PLAN_HASH: [u8; 32] = [0xd1, 0xa8, 0xec, 0x32, 0x62, 0xf8, 0x12, 0x1a, 0x68, 0x44, 0x03, 0xf0, 0x1f, 0x6e, 0xec, 0xa9, 0xc1, 0x3f, 0x4b, 0x61, 0x45, 0x57, 0x70, 0x29, 0x38, 0x30, 0xb7, 0x7f, 0xb8, 0x15, 0x83, 0x4d];
 #[derive(Clone, Debug, Eq, PartialEq)]
 pub struct AdminUsersEmailContainsImageAscQuery(pub AdminUsersEmailContainsImageAscParams);
 impl GeneratedQuery for AdminUsersEmailContainsImageAscQuery {
@@ -4664,6 +4664,7 @@ pub struct User {
     pub organization_id: String,
 }
 
+#[allow(dead_code, reason = "generated entity codec; an application may not use every entity")]
 fn encode_user_entity(value: &User) -> Result<v1::Value, GeneratedCommandError> {
     let fields = vec![
         v1::ValueField { field_id: Some(1), name: String::new(), value: Some(wire_string(Clone::clone(&value.name))) },
@@ -4681,6 +4682,7 @@ fn encode_user_entity(value: &User) -> Result<v1::Value, GeneratedCommandError> 
     Ok(v1::Value { kind: Some(WireKind::RecordValue(v1::ValueRecord { fields })) })
 }
 
+#[allow(dead_code, reason = "generated entity codec; an application may not use every entity")]
 fn decode_user_entity(value: v1::Value) -> Result<User, GeneratedCommandError> {
     let mut fields = wire_record_fields(value)?;
     let entity = User {
@@ -4705,6 +4707,7 @@ pub struct Tenant {
     pub organization_id: String,
 }
 
+#[allow(dead_code, reason = "generated entity codec; an application may not use every entity")]
 fn encode_tenant_entity(value: &Tenant) -> Result<v1::Value, GeneratedCommandError> {
     let fields = vec![
         v1::ValueField { field_id: Some(1), name: String::new(), value: Some(wire_uuid(&value.organization_id)?) },
@@ -4712,6 +4715,7 @@ fn encode_tenant_entity(value: &Tenant) -> Result<v1::Value, GeneratedCommandErr
     Ok(v1::Value { kind: Some(WireKind::RecordValue(v1::ValueRecord { fields })) })
 }
 
+#[allow(dead_code, reason = "generated entity codec; an application may not use every entity")]
 fn decode_tenant_entity(value: v1::Value) -> Result<Tenant, GeneratedCommandError> {
     let mut fields = wire_record_fields(value)?;
     let entity = Tenant {
@@ -4740,6 +4744,7 @@ pub struct Account {
     pub refresh_token_expires_at: Option<TimestampValue>,
 }
 
+#[allow(dead_code, reason = "generated entity codec; an application may not use every entity")]
 fn encode_account_entity(value: &Account) -> Result<v1::Value, GeneratedCommandError> {
     let fields = vec![
         v1::ValueField { field_id: Some(1), name: String::new(), value: Some(wire_uuid(&value.id)?) },
@@ -4761,6 +4766,7 @@ fn encode_account_entity(value: &Account) -> Result<v1::Value, GeneratedCommandE
     Ok(v1::Value { kind: Some(WireKind::RecordValue(v1::ValueRecord { fields })) })
 }
 
+#[allow(dead_code, reason = "generated entity codec; an application may not use every entity")]
 fn decode_account_entity(value: v1::Value) -> Result<Account, GeneratedCommandError> {
     let mut fields = wire_record_fields(value)?;
     let entity = Account {
@@ -4798,6 +4804,7 @@ pub struct Session {
     pub organization_id: String,
 }
 
+#[allow(dead_code, reason = "generated entity codec; an application may not use every entity")]
 fn encode_session_entity(value: &Session) -> Result<v1::Value, GeneratedCommandError> {
     let fields = vec![
         v1::ValueField { field_id: Some(1), name: String::new(), value: Some(wire_uuid(&value.id)?) },
@@ -4814,6 +4821,7 @@ fn encode_session_entity(value: &Session) -> Result<v1::Value, GeneratedCommandE
     Ok(v1::Value { kind: Some(WireKind::RecordValue(v1::ValueRecord { fields })) })
 }
 
+#[allow(dead_code, reason = "generated entity codec; an application may not use every entity")]
 fn decode_session_entity(value: v1::Value) -> Result<Session, GeneratedCommandError> {
     let mut fields = wire_record_fields(value)?;
     let entity = Session {
@@ -4844,6 +4852,7 @@ pub struct Verification {
     pub verification_id: String,
 }
 
+#[allow(dead_code, reason = "generated entity codec; an application may not use every entity")]
 fn encode_verification_entity(value: &Verification) -> Result<v1::Value, GeneratedCommandError> {
     let fields = vec![
         v1::ValueField { field_id: Some(1), name: String::new(), value: Some(wire_string(Clone::clone(&value.value))) },
@@ -4858,6 +4867,7 @@ fn encode_verification_entity(value: &Verification) -> Result<v1::Value, Generat
     Ok(v1::Value { kind: Some(WireKind::RecordValue(v1::ValueRecord { fields })) })
 }
 
+#[allow(dead_code, reason = "generated entity codec; an application may not use every entity")]
 fn decode_verification_entity(value: v1::Value) -> Result<Verification, GeneratedCommandError> {
     let mut fields = wire_record_fields(value)?;
     let entity = Verification {
@@ -4885,6 +4895,7 @@ pub struct AccountPasswordUpdate {
     pub expected_revision: u64,
 }
 
+#[allow(dead_code, reason = "generated entity codec; an application may not use every entity")]
 fn encode_account_password_update_entity(value: &AccountPasswordUpdate) -> Result<v1::Value, GeneratedCommandError> {
     let fields = vec![
         v1::ValueField { field_id: Some(1), name: String::new(), value: Some(wire_uuid(&value.user_id)?) },
@@ -4898,6 +4909,7 @@ fn encode_account_password_update_entity(value: &AccountPasswordUpdate) -> Resul
     Ok(v1::Value { kind: Some(WireKind::RecordValue(v1::ValueRecord { fields })) })
 }
 
+#[allow(dead_code, reason = "generated entity codec; an application may not use every entity")]
 fn decode_account_password_update_entity(value: v1::Value) -> Result<AccountPasswordUpdate, GeneratedCommandError> {
     let mut fields = wire_record_fields(value)?;
     let entity = AccountPasswordUpdate {
@@ -7874,50 +7886,79 @@ impl BetterAuthCustomFieldsClient {
 }
 
 
+#[allow(dead_code, reason = "generated prelude helper; an application may not use every value kind or feature")]
 fn take_result_field(fields: &mut BTreeMap<String, riffdb_client_rust::ApplicationResultField>, name: &str) -> Result<riffdb_client_rust::ApplicationResultField, ApplicationClientError> {
     fields.remove(name).ok_or(ApplicationClientError::InvalidResponse)
 }
+#[allow(dead_code, reason = "generated prelude helper; an application may not use every value kind or feature")]
 fn one_result_record(field: riffdb_client_rust::ApplicationResultField) -> Result<ApplicationRecord, ApplicationClientError> {
     if field.cardinality != ApplicationCardinality::One || field.records.len() != 1 { return Err(ApplicationClientError::InvalidResponse); }
     field.records.into_iter().next().ok_or(ApplicationClientError::InvalidResponse)
 }
+#[allow(dead_code, reason = "generated prelude helper; an application may not use every value kind or feature")]
 fn optional_result_record(field: riffdb_client_rust::ApplicationResultField) -> Result<Option<ApplicationRecord>, ApplicationClientError> {
     if field.cardinality != ApplicationCardinality::Maybe || field.records.len() > 1 { return Err(ApplicationClientError::InvalidResponse); }
     Ok(field.records.into_iter().next())
 }
+#[allow(dead_code, reason = "generated prelude helper; an application may not use every value kind or feature")]
 fn many_result_records(field: riffdb_client_rust::ApplicationResultField) -> Result<Vec<ApplicationRecord>, ApplicationClientError> {
     if field.cardinality != ApplicationCardinality::Many { return Err(ApplicationClientError::InvalidResponse); }
     Ok(field.records)
 }
+#[allow(dead_code, reason = "generated prelude helper; an application may not use every value kind or feature")]
 fn take_application_value(fields: &mut BTreeMap<String, ApplicationValue>, name: &str) -> Result<ApplicationValue, ApplicationClientError> {
     fields.remove(name).ok_or(ApplicationClientError::InvalidResponse)
 }
+#[allow(dead_code, reason = "generated prelude helper; an application may not use every value kind or feature")]
 fn application_bool(value: ApplicationValue) -> Result<bool, ApplicationClientError> { if let ApplicationValue::Bool(value) = value { Ok(value) } else { Err(ApplicationClientError::InvalidResponse) } }
+#[allow(dead_code, reason = "generated prelude helper; an application may not use every value kind or feature")]
 fn application_i64(value: ApplicationValue) -> Result<i64, ApplicationClientError> { if let ApplicationValue::I64(value) = value { Ok(value) } else { Err(ApplicationClientError::InvalidResponse) } }
+#[allow(dead_code, reason = "generated prelude helper; an application may not use every value kind or feature")]
 fn application_u64(value: ApplicationValue) -> Result<u64, ApplicationClientError> { if let ApplicationValue::U64(value) = value { Ok(value) } else { Err(ApplicationClientError::InvalidResponse) } }
+#[allow(dead_code, reason = "generated prelude helper; an application may not use every value kind or feature")]
 fn application_string(value: ApplicationValue) -> Result<String, ApplicationClientError> { if let ApplicationValue::String(value) = value { Ok(value) } else { Err(ApplicationClientError::InvalidResponse) } }
+#[allow(dead_code, reason = "generated prelude helper; an application may not use every value kind or feature")]
 fn application_uuid(value: ApplicationValue) -> Result<String, ApplicationClientError> { if let ApplicationValue::Uuid(value) = value { Ok(value.into_string()) } else { Err(ApplicationClientError::InvalidResponse) } }
+#[allow(dead_code, reason = "generated prelude helper; an application may not use every value kind or feature")]
 fn application_enum(value: ApplicationValue) -> Result<String, ApplicationClientError> { if let ApplicationValue::Enum(value) = value { Ok(value) } else { Err(ApplicationClientError::InvalidResponse) } }
+#[allow(dead_code, reason = "generated prelude helper; an application may not use every value kind or feature")]
 fn application_bytes(value: ApplicationValue) -> Result<Vec<u8>, ApplicationClientError> { if let ApplicationValue::Bytes(value) = value { Ok(value) } else { Err(ApplicationClientError::InvalidResponse) } }
+#[allow(dead_code, reason = "generated prelude helper; an application may not use every value kind or feature")]
 fn application_date(value: ApplicationValue) -> Result<i32, ApplicationClientError> { if let ApplicationValue::Date(value) = value { Ok(value) } else { Err(ApplicationClientError::InvalidResponse) } }
+#[allow(dead_code, reason = "generated prelude helper; an application may not use every value kind or feature")]
 fn application_timestamp(value: ApplicationValue) -> Result<TimestampValue, ApplicationClientError> { if let ApplicationValue::Timestamp { seconds, nanos } = value { Ok(TimestampValue { seconds, nanos }) } else { Err(ApplicationClientError::InvalidResponse) } }
+#[allow(dead_code, reason = "generated prelude helper; an application may not use every value kind or feature")]
 fn application_decimal(value: ApplicationValue) -> Result<DecimalValue, ApplicationClientError> { if let ApplicationValue::Decimal { coefficient_twos_complement, scale, precision } = value { Ok(DecimalValue { coefficient_twos_complement, scale, precision }) } else { Err(ApplicationClientError::InvalidResponse) } }
+#[allow(dead_code, reason = "generated prelude helper; an application may not use every value kind or feature")]
 fn application_list(value: ApplicationValue) -> Result<Vec<ApplicationValue>, ApplicationClientError> { if let ApplicationValue::List(value) = value { Ok(value) } else { Err(ApplicationClientError::InvalidResponse) } }
+#[allow(dead_code, reason = "generated prelude helper; an application may not use every value kind or feature")]
 fn application_record(value: ApplicationValue) -> Result<ApplicationRecord, ApplicationClientError> { if let ApplicationValue::Record(fields) = value { Ok(ApplicationRecord { entity: String::new(), fields }) } else { Err(ApplicationClientError::InvalidResponse) } }
+#[allow(dead_code, reason = "generated prelude helper; an application may not use every value kind or feature")]
 fn wire_named_field(name: &str, value: v1::Value) -> v1::ValueField { v1::ValueField { field_id: None, name: name.to_owned(), value: Some(value) } }
+#[allow(dead_code, reason = "generated prelude helper; an application may not use every value kind or feature")]
 fn wire_record(mut fields: Vec<v1::ValueField>) -> v1::Value {
     fields.sort_by(|left, right| left.name.cmp(&right.name));
     v1::Value { kind: Some(WireKind::RecordValue(v1::ValueRecord { fields })) }
 }
+#[allow(dead_code, reason = "generated prelude helper; an application may not use every value kind or feature")]
 fn wire_null() -> v1::Value { v1::Value { kind: Some(WireKind::NullValue(v1::NullValue::NullValue as i32)) } }
+#[allow(dead_code, reason = "generated prelude helper; an application may not use every value kind or feature")]
 fn wire_string(value: String) -> v1::Value { v1::Value { kind: Some(WireKind::StringValue(value)) } }
+#[allow(dead_code, reason = "generated prelude helper; an application may not use every value kind or feature")]
 fn wire_bool(value: bool) -> v1::Value { v1::Value { kind: Some(WireKind::BoolValue(value)) } }
+#[allow(dead_code, reason = "generated prelude helper; an application may not use every value kind or feature")]
 fn wire_i64(value: i64) -> v1::Value { v1::Value { kind: Some(WireKind::I64Value(value)) } }
+#[allow(dead_code, reason = "generated prelude helper; an application may not use every value kind or feature")]
 fn wire_u64(value: u64) -> v1::Value { v1::Value { kind: Some(WireKind::U64Value(value)) } }
+#[allow(dead_code, reason = "generated prelude helper; an application may not use every value kind or feature")]
 fn wire_bytes(value: Vec<u8>) -> v1::Value { v1::Value { kind: Some(WireKind::BytesValue(value)) } }
+#[allow(dead_code, reason = "generated prelude helper; an application may not use every value kind or feature")]
 fn wire_date(value: i32) -> v1::Value { v1::Value { kind: Some(WireKind::DateValue(v1::Date { days_since_unix_epoch: value })) } }
+#[allow(dead_code, reason = "generated prelude helper; an application may not use every value kind or feature")]
 fn wire_timestamp(value: &TimestampValue) -> Result<v1::Value, GeneratedCommandError> { if value.nanos >= 1_000_000_000 { return Err(GeneratedCommandError::InvalidInputShape); } Ok(v1::Value { kind: Some(WireKind::TimestampValue(v1::Timestamp { seconds: value.seconds, nanos: value.nanos })) }) }
+#[allow(dead_code, reason = "generated prelude helper; an application may not use every value kind or feature")]
 fn wire_decimal(value: &DecimalValue) -> v1::Value { v1::Value { kind: Some(WireKind::DecimalValue(v1::Decimal { coefficient_twos_complement: value.coefficient_twos_complement.clone(), scale: value.scale, precision: value.precision })) } }
+#[allow(dead_code, reason = "generated prelude helper; an application may not use every value kind or feature")]
 fn wire_money(value: &MoneyValue, expected_currency: &str) -> Result<v1::Value, GeneratedCommandError> {
     if value.currency != expected_currency || value.amount.scale != 2 || value.amount.precision != Some(38) { return Err(GeneratedCommandError::InvalidInputShape); }
     Ok(v1::Value { kind: Some(WireKind::MoneyValue(v1::Money {
@@ -7929,22 +7970,25 @@ fn wire_money(value: &MoneyValue, expected_currency: &str) -> Result<v1::Value, 
         }),
     })) })
 }
+#[allow(dead_code, reason = "generated prelude helper; an application may not use every value kind or feature")]
 fn wire_enum(value: String) -> v1::Value { v1::Value { kind: Some(WireKind::EnumValue(v1::EnumValue { type_id: 0, variant_id: 0, name: value })) } }
+#[allow(dead_code, reason = "generated prelude helper; an application may not use every value kind or feature")]
 fn wire_uuid(value: &str) -> Result<v1::Value, GeneratedCommandError> {
-    if value.len() != 36 { return Err(GeneratedCommandError::InvalidInputShape); }
-    let compact = value.bytes().filter(|byte| *byte != b'-').collect::<Vec<_>>();
-    if compact.len() != 32 { return Err(GeneratedCommandError::InvalidInputShape); }
-    let mut bytes = Vec::with_capacity(16);
-    for pair in compact.chunks_exact(2) {
-        let text = std::str::from_utf8(pair).map_err(|_| GeneratedCommandError::InvalidInputShape)?;
-        bytes.push(u8::from_str_radix(text, 16).map_err(|_| GeneratedCommandError::InvalidInputShape)?);
-    }
+    // The only uuid text form is 36 lowercase hexadecimal characters in the 8-4-4-4-12 grouping; any 128 bits are accepted.
+    let text = value.as_bytes();
+    if text.len() != 36 || [8, 13, 18, 23].into_iter().any(|index| text[index] != b'-') { return Err(GeneratedCommandError::InvalidInputShape); }
+    let nibble = |byte: u8| match byte { b'0'..=b'9' => Ok(byte - b'0'), b'a'..=b'f' => Ok(byte - b'a' + 10), _ => Err(GeneratedCommandError::InvalidInputShape) };
+    let digits = text.iter().copied().filter(|byte| *byte != b'-').collect::<Vec<_>>();
+    if digits.len() != 32 { return Err(GeneratedCommandError::InvalidInputShape); }
+    let bytes = digits.as_chunks::<2>().0.iter().map(|&[hi, lo]| Ok((nibble(hi)? << 4) | nibble(lo)?)).collect::<Result<Vec<_>, GeneratedCommandError>>()?;
     Ok(v1::Value { kind: Some(WireKind::UuidValue(bytes)) })
 }
+#[allow(dead_code, reason = "generated prelude helper; an application may not use every value kind or feature")]
 fn wire_outcome_fields(response: &v1::ExecuteCommandResponse, plan_hash: &[u8; 32]) -> Result<BTreeMap<u32, v1::Value>, GeneratedCommandError> {
     if response.contract_version != CONTRACT_VERSION || response.plan_hash.as_slice() != plan_hash { return Err(GeneratedCommandError::InvalidOutcomeShape); }
     wire_record_fields(response.outcome.clone().ok_or(GeneratedCommandError::InvalidOutcomeShape)?)
 }
+#[allow(dead_code, reason = "generated prelude helper; an application may not use every value kind or feature")]
 fn wire_record_fields(value: v1::Value) -> Result<BTreeMap<u32, v1::Value>, GeneratedCommandError> {
     let Some(WireKind::RecordValue(record)) = value.kind else { return Err(GeneratedCommandError::InvalidOutcomeShape); };
     let mut fields = BTreeMap::new();
@@ -7954,27 +7998,63 @@ fn wire_record_fields(value: v1::Value) -> Result<BTreeMap<u32, v1::Value>, Gene
     }
     Ok(fields)
 }
+#[allow(dead_code, reason = "generated prelude helper; an application may not use every value kind or feature")]
 fn take_wire_field(fields: &mut BTreeMap<u32, v1::Value>, id: u32) -> Result<v1::Value, GeneratedCommandError> { fields.remove(&id).ok_or(GeneratedCommandError::InvalidOutcomeShape) }
+#[allow(dead_code, reason = "generated prelude helper; an application may not use every value kind or feature")]
 fn decode_wire_optional<T>(value: v1::Value, decode: impl FnOnce(v1::Value) -> Result<T, GeneratedCommandError>) -> Result<Option<T>, GeneratedCommandError> {
     if matches!(value.kind.as_ref(), Some(WireKind::NullValue(_))) { Ok(None) } else { decode(value).map(Some) }
 }
+#[allow(dead_code, reason = "generated prelude helper; an application may not use every value kind or feature")]
 fn decode_wire_bool(value: v1::Value) -> Result<bool, GeneratedCommandError> { if let Some(WireKind::BoolValue(value)) = value.kind { Ok(value) } else { Err(GeneratedCommandError::InvalidOutcomeShape) } }
+#[allow(dead_code, reason = "generated prelude helper; an application may not use every value kind or feature")]
 fn decode_wire_i64(value: v1::Value) -> Result<i64, GeneratedCommandError> { if let Some(WireKind::I64Value(value)) = value.kind { Ok(value) } else { Err(GeneratedCommandError::InvalidOutcomeShape) } }
+#[allow(dead_code, reason = "generated prelude helper; an application may not use every value kind or feature")]
 fn decode_wire_u64(value: v1::Value) -> Result<u64, GeneratedCommandError> { if let Some(WireKind::U64Value(value)) = value.kind { Ok(value) } else { Err(GeneratedCommandError::InvalidOutcomeShape) } }
+#[allow(dead_code, reason = "generated prelude helper; an application may not use every value kind or feature")]
 fn decode_wire_string(value: v1::Value) -> Result<String, GeneratedCommandError> { if let Some(WireKind::StringValue(value)) = value.kind { Ok(value) } else { Err(GeneratedCommandError::InvalidOutcomeShape) } }
+#[allow(dead_code, reason = "generated prelude helper; an application may not use every value kind or feature")]
 fn decode_wire_uuid(value: v1::Value) -> Result<String, GeneratedCommandError> {
     let Some(WireKind::UuidValue(bytes)) = value.kind else { return Err(GeneratedCommandError::InvalidOutcomeShape); };
     let bytes: [u8; 16] = bytes.try_into().map_err(|_| GeneratedCommandError::InvalidOutcomeShape)?;
     Ok(ApplicationUuid::from_bytes(bytes).into_string())
 }
+#[allow(dead_code, reason = "generated prelude helper; an application may not use every value kind or feature")]
 fn decode_wire_enum(value: v1::Value) -> Result<String, GeneratedCommandError> { if let Some(WireKind::EnumValue(value)) = value.kind { if value.name.is_empty() { Err(GeneratedCommandError::InvalidOutcomeShape) } else { Ok(value.name) } } else { Err(GeneratedCommandError::InvalidOutcomeShape) } }
+#[allow(dead_code, reason = "generated prelude helper; an application may not use every value kind or feature")]
 fn decode_wire_bytes(value: v1::Value) -> Result<Vec<u8>, GeneratedCommandError> { if let Some(WireKind::BytesValue(value)) = value.kind { Ok(value) } else { Err(GeneratedCommandError::InvalidOutcomeShape) } }
+#[allow(dead_code, reason = "generated prelude helper; an application may not use every value kind or feature")]
 fn decode_wire_date(value: v1::Value) -> Result<i32, GeneratedCommandError> { if let Some(WireKind::DateValue(value)) = value.kind { Ok(value.days_since_unix_epoch) } else { Err(GeneratedCommandError::InvalidOutcomeShape) } }
+#[allow(dead_code, reason = "generated prelude helper; an application may not use every value kind or feature")]
 fn decode_wire_timestamp(value: v1::Value) -> Result<TimestampValue, GeneratedCommandError> { if let Some(WireKind::TimestampValue(value)) = value.kind { if value.nanos < 1_000_000_000 { Ok(TimestampValue { seconds: value.seconds, nanos: value.nanos }) } else { Err(GeneratedCommandError::InvalidOutcomeShape) } } else { Err(GeneratedCommandError::InvalidOutcomeShape) } }
+#[allow(dead_code, reason = "generated prelude helper; an application may not use every value kind or feature")]
 fn decode_wire_decimal(value: v1::Value) -> Result<DecimalValue, GeneratedCommandError> { if let Some(WireKind::DecimalValue(value)) = value.kind { Ok(DecimalValue { coefficient_twos_complement: value.coefficient_twos_complement, scale: value.scale, precision: value.precision }) } else { Err(GeneratedCommandError::InvalidOutcomeShape) } }
+#[allow(dead_code, reason = "generated prelude helper; an application may not use every value kind or feature")]
 fn decode_wire_money(value: v1::Value, expected_currency: &str) -> Result<MoneyValue, GeneratedCommandError> {
     let Some(WireKind::MoneyValue(value)) = value.kind else { return Err(GeneratedCommandError::InvalidOutcomeShape); };
     let amount = value.amount.ok_or(GeneratedCommandError::InvalidOutcomeShape)?;
     if value.currency != expected_currency || amount.scale != 2 || amount.precision != Some(38) { return Err(GeneratedCommandError::InvalidOutcomeShape); }
     Ok(MoneyValue { currency: value.currency, amount: DecimalValue { coefficient_twos_complement: amount.coefficient_twos_complement, scale: amount.scale, precision: amount.precision } })
+}
+#[allow(dead_code, reason = "generated prelude helper; an application may not use every value kind or feature")]
+fn wire_canonical_value_encoded_len(value: &v1::Value) -> Result<usize, GeneratedCommandError> {
+    let checked_add = |left: usize, right: usize| left.checked_add(right).ok_or(GeneratedCommandError::InvalidInputShape);
+    match value.kind.as_ref().ok_or(GeneratedCommandError::InvalidInputShape)? {
+        WireKind::NullValue(_) => Ok(2),
+        WireKind::BoolValue(_) => Ok(3),
+        WireKind::I64Value(_) | WireKind::U64Value(_) => Ok(10),
+        WireKind::DecimalValue(_) => Ok(20),
+        WireKind::MoneyValue(_) => Ok(23),
+        WireKind::StringValue(value) => checked_add(6, value.len()),
+        WireKind::BytesValue(value) => checked_add(6, value.len()),
+        WireKind::TimestampValue(_) => Ok(14),
+        WireKind::DateValue(_) => Ok(6),
+        WireKind::UuidValue(value) if value.len() == 16 => Ok(18),
+        WireKind::UuidValue(_) => Err(GeneratedCommandError::InvalidInputShape),
+        WireKind::EnumValue(_) => Ok(10),
+        WireKind::VectorValue(value) => checked_add(6, value.components.len().checked_mul(4).ok_or(GeneratedCommandError::InvalidInputShape)?),
+        WireKind::ListValue(value) => value.values.iter().try_fold(6usize, |total, item| checked_add(total, wire_canonical_value_encoded_len(item)?)),
+        WireKind::RecordValue(value) => value.fields.iter().try_fold(6usize, |total, field| {
+            checked_add(checked_add(total, 4)?, wire_canonical_value_encoded_len(field.value.as_ref().ok_or(GeneratedCommandError::InvalidInputShape)?)?)
+        }),
+    }
 }

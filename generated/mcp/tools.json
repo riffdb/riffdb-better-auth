@@ -1,5 +1,5 @@
 {
-  "application_manifest_hash": "ab80199d9bbba2ecca89219fd57557bc10c103ff90ad5fbec41f1fc48a887a03",
+  "application_manifest_hash": "7403c77481dac359fc924a25b3262570f7f352d3ee6dbbc3b1b0311926156e14",
   "commands": [
     {
       "annotations": {
@@ -10,6 +10,7 @@
       },
       "contract_bundle_hash": "74fd255eefcf04f0b054dbb6c4a0bed43a7312d82f7755687c9229ee3206ddfc",
       "description": "Execute the exact ConsumeVerification compiled command from contract RiffDBBetterAuthCore.",
+      "idempotency_input": "request_id",
       "input_schema": {
         "$schema": "https://json-schema.org/draft/2020-12/schema",
         "additionalProperties": false,
@@ -363,7 +364,7 @@
         },
         "tool_name": "riffdb_cmd_riffdbbetterauthcore_consumeverification"
       },
-      "name": "riffdb_better_auth_core_consume_verification",
+      "name": "better_auth_core_consume_verification",
       "operation_name": "ConsumeVerification",
       "plan_hash": "22a3f3b01aeb537ae2b8b3f758aa19d8f8a6a58a0e284b3b347d1079972adef2",
       "result_schema": {
@@ -445,6 +446,7 @@
       },
       "contract_bundle_hash": "74fd255eefcf04f0b054dbb6c4a0bed43a7312d82f7755687c9229ee3206ddfc",
       "description": "Execute the exact ConsumeVerificationSet compiled command from contract RiffDBBetterAuthCore.",
+      "idempotency_input": "request_id",
       "input_schema": {
         "$schema": "https://json-schema.org/draft/2020-12/schema",
         "additionalProperties": false,
@@ -723,7 +725,7 @@
         },
         "tool_name": "riffdb_cmd_riffdbbetterauthcore_consumeverificationset"
       },
-      "name": "riffdb_better_auth_core_consume_verification_set",
+      "name": "better_auth_core_consume_verification_set",
       "operation_name": "ConsumeVerificationSet",
       "plan_hash": "cc5e0d69851c61f11bbbca45ad00bec80b32687a94272379e133fbf854d59780",
       "result_schema": {
@@ -769,6 +771,7 @@
       },
       "contract_bundle_hash": "74fd255eefcf04f0b054dbb6c4a0bed43a7312d82f7755687c9229ee3206ddfc",
       "description": "Execute the exact ConsumeVerificationSnapshot compiled command from contract RiffDBBetterAuthCore.",
+      "idempotency_input": "request_id",
       "input_schema": {
         "$schema": "https://json-schema.org/draft/2020-12/schema",
         "additionalProperties": false,
@@ -1060,7 +1063,7 @@
         },
         "tool_name": "riffdb_cmd_riffdbbetterauthcore_consumeverificationsnapshot"
       },
-      "name": "riffdb_better_auth_core_consume_verification_snapshot",
+      "name": "better_auth_core_consume_verification_snapshot",
       "operation_name": "ConsumeVerificationSnapshot",
       "plan_hash": "1a80a36f34b4699c972fc1e6f48cad3f85da54e202831a6986aea084db09788b",
       "result_schema": {
@@ -1119,6 +1122,7 @@
       },
       "contract_bundle_hash": "74fd255eefcf04f0b054dbb6c4a0bed43a7312d82f7755687c9229ee3206ddfc",
       "description": "Execute the exact CreateAccount compiled command from contract RiffDBBetterAuthCore.",
+      "idempotency_input": "request_id",
       "input_schema": {
         "$schema": "https://json-schema.org/draft/2020-12/schema",
         "additionalProperties": false,
@@ -1670,7 +1674,7 @@
         },
         "tool_name": "riffdb_cmd_riffdbbetterauthcore_createaccount"
       },
-      "name": "riffdb_better_auth_core_create_account",
+      "name": "better_auth_core_create_account",
       "operation_name": "CreateAccount",
       "plan_hash": "53f2e7b330780eb514a299ceb673da4f1eeaea81beb45253267a52e41a7fd0b2",
       "result_schema": {
@@ -1729,6 +1733,7 @@
       },
       "contract_bundle_hash": "74fd255eefcf04f0b054dbb6c4a0bed43a7312d82f7755687c9229ee3206ddfc",
       "description": "Execute the exact CreateOAuthUserGraph compiled command from contract RiffDBBetterAuthCore.",
+      "idempotency_input": "request_id",
       "input_schema": {
         "$schema": "https://json-schema.org/draft/2020-12/schema",
         "additionalProperties": false,
@@ -2379,7 +2384,7 @@
         },
         "tool_name": "riffdb_cmd_riffdbbetterauthcore_createoauthusergraph"
       },
-      "name": "riffdb_better_auth_core_create_o_auth_user_graph",
+      "name": "better_auth_core_create_o_auth_user_graph",
       "operation_name": "CreateOAuthUserGraph",
       "plan_hash": "a30c6faca9666ff17536e1f4ec35f0306e970430a064e0d72a66adccefad7407",
       "result_schema": {
@@ -2438,6 +2443,7 @@
       },
       "contract_bundle_hash": "74fd255eefcf04f0b054dbb6c4a0bed43a7312d82f7755687c9229ee3206ddfc",
       "description": "Execute the exact CreateSession compiled command from contract RiffDBBetterAuthCore.",
+      "idempotency_input": "request_id",
       "input_schema": {
         "$schema": "https://json-schema.org/draft/2020-12/schema",
         "additionalProperties": false,
@@ -2858,7 +2864,7 @@
         },
         "tool_name": "riffdb_cmd_riffdbbetterauthcore_createsession"
       },
-      "name": "riffdb_better_auth_core_create_session",
+      "name": "better_auth_core_create_session",
       "operation_name": "CreateSession",
       "plan_hash": "c5e41496adb0a45f87503008fa43da87c6c729674bb1f521625ff16183059050",
       "result_schema": {
@@ -2917,6 +2923,7 @@
       },
       "contract_bundle_hash": "74fd255eefcf04f0b054dbb6c4a0bed43a7312d82f7755687c9229ee3206ddfc",
       "description": "Execute the exact CreateSignupGraph compiled command from contract RiffDBBetterAuthCore.",
+      "idempotency_input": "request_id",
       "input_schema": {
         "$schema": "https://json-schema.org/draft/2020-12/schema",
         "additionalProperties": false,
@@ -3548,7 +3555,7 @@
         },
         "tool_name": "riffdb_cmd_riffdbbetterauthcore_createsignupgraph"
       },
-      "name": "riffdb_better_auth_core_create_signup_graph",
+      "name": "better_auth_core_create_signup_graph",
       "operation_name": "CreateSignupGraph",
       "plan_hash": "01e4e118b1cc5c3a16c19259284cd0845e8a2e405fc02f81ab9b1fcafc79d0b8",
       "result_schema": {
@@ -3620,6 +3627,7 @@
       },
       "contract_bundle_hash": "74fd255eefcf04f0b054dbb6c4a0bed43a7312d82f7755687c9229ee3206ddfc",
       "description": "Execute the exact CreateUser compiled command from contract RiffDBBetterAuthCore.",
+      "idempotency_input": "request_id",
       "input_schema": {
         "$schema": "https://json-schema.org/draft/2020-12/schema",
         "additionalProperties": false,
@@ -3988,7 +3996,7 @@
         },
         "tool_name": "riffdb_cmd_riffdbbetterauthcore_createuser"
       },
-      "name": "riffdb_better_auth_core_create_user",
+      "name": "better_auth_core_create_user",
       "operation_name": "CreateUser",
       "plan_hash": "752d7d404aa418b5c1a08065ce9a8efbb28ab2b62f18969c98a13a06092fd8b3",
       "result_schema": {
@@ -4034,6 +4042,7 @@
       },
       "contract_bundle_hash": "74fd255eefcf04f0b054dbb6c4a0bed43a7312d82f7755687c9229ee3206ddfc",
       "description": "Execute the exact CreateVerification compiled command from contract RiffDBBetterAuthCore.",
+      "idempotency_input": "request_id",
       "input_schema": {
         "$schema": "https://json-schema.org/draft/2020-12/schema",
         "additionalProperties": false,
@@ -4396,7 +4405,7 @@
         },
         "tool_name": "riffdb_cmd_riffdbbetterauthcore_createverification"
       },
-      "name": "riffdb_better_auth_core_create_verification",
+      "name": "better_auth_core_create_verification",
       "operation_name": "CreateVerification",
       "plan_hash": "82bce005457b1fcf1d069a69304f7bf4e2eeb7d2718d5289dc9d25e197309e35",
       "result_schema": {
@@ -4442,6 +4451,7 @@
       },
       "contract_bundle_hash": "74fd255eefcf04f0b054dbb6c4a0bed43a7312d82f7755687c9229ee3206ddfc",
       "description": "Execute the exact DeleteAccount compiled command from contract RiffDBBetterAuthCore.",
+      "idempotency_input": "request_id",
       "input_schema": {
         "$schema": "https://json-schema.org/draft/2020-12/schema",
         "additionalProperties": false,
@@ -4729,7 +4739,7 @@
         },
         "tool_name": "riffdb_cmd_riffdbbetterauthcore_deleteaccount"
       },
-      "name": "riffdb_better_auth_core_delete_account",
+      "name": "better_auth_core_delete_account",
       "operation_name": "DeleteAccount",
       "plan_hash": "6429ebe6e70797c57c44a4738c8a511bbe5304e5bf58148dfc0c2721ffaff382",
       "result_schema": {
@@ -4775,6 +4785,7 @@
       },
       "contract_bundle_hash": "74fd255eefcf04f0b054dbb6c4a0bed43a7312d82f7755687c9229ee3206ddfc",
       "description": "Execute the exact DeleteSession compiled command from contract RiffDBBetterAuthCore.",
+      "idempotency_input": "request_id",
       "input_schema": {
         "$schema": "https://json-schema.org/draft/2020-12/schema",
         "additionalProperties": false,
@@ -5062,7 +5073,7 @@
         },
         "tool_name": "riffdb_cmd_riffdbbetterauthcore_deletesession"
       },
-      "name": "riffdb_better_auth_core_delete_session",
+      "name": "better_auth_core_delete_session",
       "operation_name": "DeleteSession",
       "plan_hash": "a3901beb6c2d2754fd3d2c64252b6f5059cd1792c0a0560741c94da4668a0524",
       "result_schema": {
@@ -5108,6 +5119,7 @@
       },
       "contract_bundle_hash": "74fd255eefcf04f0b054dbb6c4a0bed43a7312d82f7755687c9229ee3206ddfc",
       "description": "Execute the exact DeleteUser compiled command from contract RiffDBBetterAuthCore.",
+      "idempotency_input": "request_id",
       "input_schema": {
         "$schema": "https://json-schema.org/draft/2020-12/schema",
         "additionalProperties": false,
@@ -5398,7 +5410,7 @@
         },
         "tool_name": "riffdb_cmd_riffdbbetterauthcore_deleteuser"
       },
-      "name": "riffdb_better_auth_core_delete_user",
+      "name": "better_auth_core_delete_user",
       "operation_name": "DeleteUser",
       "plan_hash": "f7195857c4f50a68b37ee0f8516c27dd03b08d5cd5ba45f53d9f9345d2f90985",
       "result_schema": {
@@ -5457,6 +5469,7 @@
       },
       "contract_bundle_hash": "74fd255eefcf04f0b054dbb6c4a0bed43a7312d82f7755687c9229ee3206ddfc",
       "description": "Execute the exact DeleteVerification compiled command from contract RiffDBBetterAuthCore.",
+      "idempotency_input": "request_id",
       "input_schema": {
         "$schema": "https://json-schema.org/draft/2020-12/schema",
         "additionalProperties": false,
@@ -5735,7 +5748,7 @@
         },
         "tool_name": "riffdb_cmd_riffdbbetterauthcore_deleteverification"
       },
-      "name": "riffdb_better_auth_core_delete_verification",
+      "name": "better_auth_core_delete_verification",
       "operation_name": "DeleteVerification",
       "plan_hash": "bffc0c5ef5ad2b602954492d043e833785ec3f9d6f0520fbc0f933422544ae6a",
       "result_schema": {
@@ -5781,6 +5794,7 @@
       },
       "contract_bundle_hash": "74fd255eefcf04f0b054dbb6c4a0bed43a7312d82f7755687c9229ee3206ddfc",
       "description": "Execute the exact ResetCredentialPassword compiled command from contract RiffDBBetterAuthCore.",
+      "idempotency_input": "request_id",
       "input_schema": {
         "$schema": "https://json-schema.org/draft/2020-12/schema",
         "additionalProperties": false,
@@ -6188,7 +6202,7 @@
         },
         "tool_name": "riffdb_cmd_riffdbbetterauthcore_resetcredentialpassword"
       },
-      "name": "riffdb_better_auth_core_reset_credential_password",
+      "name": "better_auth_core_reset_credential_password",
       "operation_name": "ResetCredentialPassword",
       "plan_hash": "ed87f267831fb0823b0e9bbf51d7b302a715a95c0cea69faf7922c0e4e7f375e",
       "result_schema": {
@@ -6286,6 +6300,7 @@
       },
       "contract_bundle_hash": "74fd255eefcf04f0b054dbb6c4a0bed43a7312d82f7755687c9229ee3206ddfc",
       "description": "Execute the exact UpdateAccount compiled command from contract RiffDBBetterAuthCore.",
+      "idempotency_input": "request_id",
       "input_schema": {
         "$schema": "https://json-schema.org/draft/2020-12/schema",
         "additionalProperties": false,
@@ -6822,7 +6837,7 @@
         },
         "tool_name": "riffdb_cmd_riffdbbetterauthcore_updateaccount"
       },
-      "name": "riffdb_better_auth_core_update_account",
+      "name": "better_auth_core_update_account",
       "operation_name": "UpdateAccount",
       "plan_hash": "1556cd92effd135225904f0313f1cdf146ebe82f72621ebeccb2686c5442b849",
       "result_schema": {
@@ -6881,6 +6896,7 @@
       },
       "contract_bundle_hash": "74fd255eefcf04f0b054dbb6c4a0bed43a7312d82f7755687c9229ee3206ddfc",
       "description": "Execute the exact UpdateAccountPasswords compiled command from contract RiffDBBetterAuthCore.",
+      "idempotency_input": "request_id",
       "input_schema": {
         "$schema": "https://json-schema.org/draft/2020-12/schema",
         "additionalProperties": false,
@@ -7295,7 +7311,7 @@
         },
         "tool_name": "riffdb_cmd_riffdbbetterauthcore_updateaccountpasswords"
       },
-      "name": "riffdb_better_auth_core_update_account_passwords",
+      "name": "better_auth_core_update_account_passwords",
       "operation_name": "UpdateAccountPasswords",
       "plan_hash": "5f18c741b5e9c09203c67b5985af9d034fad670462ecdda32a0a1f031ef288f6",
       "result_schema": {
@@ -7367,6 +7383,7 @@
       },
       "contract_bundle_hash": "74fd255eefcf04f0b054dbb6c4a0bed43a7312d82f7755687c9229ee3206ddfc",
       "description": "Execute the exact UpdateCredentialPassword compiled command from contract RiffDBBetterAuthCore.",
+      "idempotency_input": "request_id",
       "input_schema": {
         "$schema": "https://json-schema.org/draft/2020-12/schema",
         "additionalProperties": false,
@@ -7722,7 +7739,7 @@
         },
         "tool_name": "riffdb_cmd_riffdbbetterauthcore_updatecredentialpassword"
       },
-      "name": "riffdb_better_auth_core_update_credential_password",
+      "name": "better_auth_core_update_credential_password",
       "operation_name": "UpdateCredentialPassword",
       "plan_hash": "08781a68739c705ab6ffe51a0de547605e1a7dd2fd2b8075445d40db923d1f15",
       "result_schema": {
@@ -7794,6 +7811,7 @@
       },
       "contract_bundle_hash": "74fd255eefcf04f0b054dbb6c4a0bed43a7312d82f7755687c9229ee3206ddfc",
       "description": "Execute the exact UpdateSession compiled command from contract RiffDBBetterAuthCore.",
+      "idempotency_input": "request_id",
       "input_schema": {
         "$schema": "https://json-schema.org/draft/2020-12/schema",
         "additionalProperties": false,
@@ -8190,7 +8208,7 @@
         },
         "tool_name": "riffdb_cmd_riffdbbetterauthcore_updatesession"
       },
-      "name": "riffdb_better_auth_core_update_session",
+      "name": "better_auth_core_update_session",
       "operation_name": "UpdateSession",
       "plan_hash": "4c1184c5c0a1f8b8935a8b96204ad839afe84e1752f2ba24cdf63feef4f7ce3a",
       "result_schema": {
@@ -8249,6 +8267,7 @@
       },
       "contract_bundle_hash": "74fd255eefcf04f0b054dbb6c4a0bed43a7312d82f7755687c9229ee3206ddfc",
       "description": "Execute the exact UpdateUser compiled command from contract RiffDBBetterAuthCore.",
+      "idempotency_input": "request_id",
       "input_schema": {
         "$schema": "https://json-schema.org/draft/2020-12/schema",
         "additionalProperties": false,
@@ -8614,7 +8633,7 @@
         },
         "tool_name": "riffdb_cmd_riffdbbetterauthcore_updateuser"
       },
-      "name": "riffdb_better_auth_core_update_user",
+      "name": "better_auth_core_update_user",
       "operation_name": "UpdateUser",
       "plan_hash": "cd0d3c8108976d4b2413f41fd68791b3e9276a763787f40b82bef17219091194",
       "result_schema": {
@@ -8673,6 +8692,7 @@
       },
       "contract_bundle_hash": "74fd255eefcf04f0b054dbb6c4a0bed43a7312d82f7755687c9229ee3206ddfc",
       "description": "Execute the exact UpdateVerification compiled command from contract RiffDBBetterAuthCore.",
+      "idempotency_input": "request_id",
       "input_schema": {
         "$schema": "https://json-schema.org/draft/2020-12/schema",
         "additionalProperties": false,
@@ -9023,7 +9043,7 @@
         },
         "tool_name": "riffdb_cmd_riffdbbetterauthcore_updateverification"
       },
-      "name": "riffdb_better_auth_core_update_verification",
+      "name": "better_auth_core_update_verification",
       "operation_name": "UpdateVerification",
       "plan_hash": "b9ea963db584e7fd9dbce1069d982dc0f53ebb06b72b41b060578b284596018f",
       "result_schema": {
@@ -9076,7 +9096,7 @@
   ],
   "predecessor_schema": "riffdb-generated-application-operations/v5",
   "reactive_tools": [],
-  "schema": "riffdb-generated-application-operations/v6",
+  "schema": "riffdb-generated-application-operations/v7",
   "sdk_tools": [
     {
       "annotations": {
@@ -9085,7 +9105,7 @@
         "openWorldHint": false,
         "readOnlyHint": true
       },
-      "description": "Execute the exact FindAccountById named query from immutable module riffdb_better_auth_core.",
+      "description": "Execute the exact FindAccountById named query from immutable module better_auth_core.",
       "input_schema": {
         "$schema": "https://json-schema.org/draft/2020-12/schema",
         "additionalProperties": false,
@@ -9103,8 +9123,8 @@
         ],
         "type": "object"
       },
-      "module_hash": "31a64e16b850846690adaafc59eb66d6cb2e9e9a6650ca91a1758e55fd4acb29",
-      "name": "riffdb_better_auth_core_find_account_by_id",
+      "module_hash": "1a24801ae1c13dc879c09f38d3d74de138611f374e5998231ef598958541c199",
+      "name": "better_auth_core_find_account_by_id",
       "operation_name": "FindAccountById",
       "result_schema": {
         "$schema": "https://json-schema.org/draft/2020-12/schema",
@@ -9252,7 +9272,7 @@
         "openWorldHint": false,
         "readOnlyHint": true
       },
-      "description": "Execute the exact FindAccountByProvider named query from immutable module riffdb_better_auth_core.",
+      "description": "Execute the exact FindAccountByProvider named query from immutable module better_auth_core.",
       "input_schema": {
         "$schema": "https://json-schema.org/draft/2020-12/schema",
         "additionalProperties": false,
@@ -9274,8 +9294,8 @@
         ],
         "type": "object"
       },
-      "module_hash": "31a64e16b850846690adaafc59eb66d6cb2e9e9a6650ca91a1758e55fd4acb29",
-      "name": "riffdb_better_auth_core_find_account_by_provider",
+      "module_hash": "1a24801ae1c13dc879c09f38d3d74de138611f374e5998231ef598958541c199",
+      "name": "better_auth_core_find_account_by_provider",
       "operation_name": "FindAccountByProvider",
       "result_schema": {
         "$schema": "https://json-schema.org/draft/2020-12/schema",
@@ -9423,7 +9443,7 @@
         "openWorldHint": false,
         "readOnlyHint": true
       },
-      "description": "Execute the exact FindAccountsByUserId named query from immutable module riffdb_better_auth_core.",
+      "description": "Execute the exact FindAccountsByUserId named query from immutable module better_auth_core.",
       "input_schema": {
         "$schema": "https://json-schema.org/draft/2020-12/schema",
         "additionalProperties": false,
@@ -9454,8 +9474,8 @@
         ],
         "type": "object"
       },
-      "module_hash": "31a64e16b850846690adaafc59eb66d6cb2e9e9a6650ca91a1758e55fd4acb29",
-      "name": "riffdb_better_auth_core_find_accounts_by_user_id",
+      "module_hash": "1a24801ae1c13dc879c09f38d3d74de138611f374e5998231ef598958541c199",
+      "name": "better_auth_core_find_accounts_by_user_id",
       "operation_name": "FindAccountsByUserId",
       "result_schema": {
         "$schema": "https://json-schema.org/draft/2020-12/schema",
@@ -9603,7 +9623,7 @@
         "openWorldHint": false,
         "readOnlyHint": true
       },
-      "description": "Execute the exact FindAccountsByUserProvider named query from immutable module riffdb_better_auth_core.",
+      "description": "Execute the exact FindAccountsByUserProvider named query from immutable module better_auth_core.",
       "input_schema": {
         "$schema": "https://json-schema.org/draft/2020-12/schema",
         "additionalProperties": false,
@@ -9638,8 +9658,8 @@
         ],
         "type": "object"
       },
-      "module_hash": "31a64e16b850846690adaafc59eb66d6cb2e9e9a6650ca91a1758e55fd4acb29",
-      "name": "riffdb_better_auth_core_find_accounts_by_user_provider",
+      "module_hash": "1a24801ae1c13dc879c09f38d3d74de138611f374e5998231ef598958541c199",
+      "name": "better_auth_core_find_accounts_by_user_provider",
       "operation_name": "FindAccountsByUserProvider",
       "result_schema": {
         "$schema": "https://json-schema.org/draft/2020-12/schema",
@@ -9787,7 +9807,7 @@
         "openWorldHint": false,
         "readOnlyHint": true
       },
-      "description": "Execute the exact FindActiveSessionsByUserId named query from immutable module riffdb_better_auth_core.",
+      "description": "Execute the exact FindActiveSessionsByUserId named query from immutable module better_auth_core.",
       "input_schema": {
         "$schema": "https://json-schema.org/draft/2020-12/schema",
         "additionalProperties": false,
@@ -9822,8 +9842,8 @@
         ],
         "type": "object"
       },
-      "module_hash": "31a64e16b850846690adaafc59eb66d6cb2e9e9a6650ca91a1758e55fd4acb29",
-      "name": "riffdb_better_auth_core_find_active_sessions_by_user_id",
+      "module_hash": "1a24801ae1c13dc879c09f38d3d74de138611f374e5998231ef598958541c199",
+      "name": "better_auth_core_find_active_sessions_by_user_id",
       "operation_name": "FindActiveSessionsByUserId",
       "result_schema": {
         "$schema": "https://json-schema.org/draft/2020-12/schema",
@@ -9916,7 +9936,7 @@
         "openWorldHint": false,
         "readOnlyHint": true
       },
-      "description": "Execute the exact FindCredentialAccount named query from immutable module riffdb_better_auth_core.",
+      "description": "Execute the exact FindCredentialAccount named query from immutable module better_auth_core.",
       "input_schema": {
         "$schema": "https://json-schema.org/draft/2020-12/schema",
         "additionalProperties": false,
@@ -9942,8 +9962,8 @@
         ],
         "type": "object"
       },
-      "module_hash": "31a64e16b850846690adaafc59eb66d6cb2e9e9a6650ca91a1758e55fd4acb29",
-      "name": "riffdb_better_auth_core_find_credential_account",
+      "module_hash": "1a24801ae1c13dc879c09f38d3d74de138611f374e5998231ef598958541c199",
+      "name": "better_auth_core_find_credential_account",
       "operation_name": "FindCredentialAccount",
       "result_schema": {
         "$schema": "https://json-schema.org/draft/2020-12/schema",
@@ -10095,7 +10115,7 @@
         "openWorldHint": false,
         "readOnlyHint": true
       },
-      "description": "Execute the exact FindLatestVerification named query from immutable module riffdb_better_auth_core.",
+      "description": "Execute the exact FindLatestVerification named query from immutable module better_auth_core.",
       "input_schema": {
         "$schema": "https://json-schema.org/draft/2020-12/schema",
         "additionalProperties": false,
@@ -10113,8 +10133,8 @@
         ],
         "type": "object"
       },
-      "module_hash": "31a64e16b850846690adaafc59eb66d6cb2e9e9a6650ca91a1758e55fd4acb29",
-      "name": "riffdb_better_auth_core_find_latest_verification",
+      "module_hash": "1a24801ae1c13dc879c09f38d3d74de138611f374e5998231ef598958541c199",
+      "name": "better_auth_core_find_latest_verification",
       "operation_name": "FindLatestVerification",
       "result_schema": {
         "$schema": "https://json-schema.org/draft/2020-12/schema",
@@ -10185,7 +10205,7 @@
         "openWorldHint": false,
         "readOnlyHint": true
       },
-      "description": "Execute the exact FindSessionById named query from immutable module riffdb_better_auth_core.",
+      "description": "Execute the exact FindSessionById named query from immutable module better_auth_core.",
       "input_schema": {
         "$schema": "https://json-schema.org/draft/2020-12/schema",
         "additionalProperties": false,
@@ -10203,8 +10223,8 @@
         ],
         "type": "object"
       },
-      "module_hash": "31a64e16b850846690adaafc59eb66d6cb2e9e9a6650ca91a1758e55fd4acb29",
-      "name": "riffdb_better_auth_core_find_session_by_id",
+      "module_hash": "1a24801ae1c13dc879c09f38d3d74de138611f374e5998231ef598958541c199",
+      "name": "better_auth_core_find_session_by_id",
       "operation_name": "FindSessionById",
       "result_schema": {
         "$schema": "https://json-schema.org/draft/2020-12/schema",
@@ -10297,7 +10317,7 @@
         "openWorldHint": false,
         "readOnlyHint": true
       },
-      "description": "Execute the exact FindSessionByToken named query from immutable module riffdb_better_auth_core.",
+      "description": "Execute the exact FindSessionByToken named query from immutable module better_auth_core.",
       "input_schema": {
         "$schema": "https://json-schema.org/draft/2020-12/schema",
         "additionalProperties": false,
@@ -10315,8 +10335,8 @@
         ],
         "type": "object"
       },
-      "module_hash": "31a64e16b850846690adaafc59eb66d6cb2e9e9a6650ca91a1758e55fd4acb29",
-      "name": "riffdb_better_auth_core_find_session_by_token",
+      "module_hash": "1a24801ae1c13dc879c09f38d3d74de138611f374e5998231ef598958541c199",
+      "name": "better_auth_core_find_session_by_token",
       "operation_name": "FindSessionByToken",
       "result_schema": {
         "$schema": "https://json-schema.org/draft/2020-12/schema",
@@ -10409,7 +10429,7 @@
         "openWorldHint": false,
         "readOnlyHint": true
       },
-      "description": "Execute the exact FindSessionsByTokenSet named query from immutable module riffdb_better_auth_core.",
+      "description": "Execute the exact FindSessionsByTokenSet named query from immutable module better_auth_core.",
       "input_schema": {
         "$schema": "https://json-schema.org/draft/2020-12/schema",
         "additionalProperties": false,
@@ -10432,8 +10452,8 @@
         ],
         "type": "object"
       },
-      "module_hash": "31a64e16b850846690adaafc59eb66d6cb2e9e9a6650ca91a1758e55fd4acb29",
-      "name": "riffdb_better_auth_core_find_sessions_by_token_set",
+      "module_hash": "1a24801ae1c13dc879c09f38d3d74de138611f374e5998231ef598958541c199",
+      "name": "better_auth_core_find_sessions_by_token_set",
       "operation_name": "FindSessionsByTokenSet",
       "result_schema": {
         "$schema": "https://json-schema.org/draft/2020-12/schema",
@@ -10526,7 +10546,7 @@
         "openWorldHint": false,
         "readOnlyHint": true
       },
-      "description": "Execute the exact FindSessionsByUserId named query from immutable module riffdb_better_auth_core.",
+      "description": "Execute the exact FindSessionsByUserId named query from immutable module better_auth_core.",
       "input_schema": {
         "$schema": "https://json-schema.org/draft/2020-12/schema",
         "additionalProperties": false,
@@ -10557,8 +10577,8 @@
         ],
         "type": "object"
       },
-      "module_hash": "31a64e16b850846690adaafc59eb66d6cb2e9e9a6650ca91a1758e55fd4acb29",
-      "name": "riffdb_better_auth_core_find_sessions_by_user_id",
+      "module_hash": "1a24801ae1c13dc879c09f38d3d74de138611f374e5998231ef598958541c199",
+      "name": "better_auth_core_find_sessions_by_user_id",
       "operation_name": "FindSessionsByUserId",
       "result_schema": {
         "$schema": "https://json-schema.org/draft/2020-12/schema",
@@ -10651,7 +10671,7 @@
         "openWorldHint": false,
         "readOnlyHint": true
       },
-      "description": "Execute the exact FindVerificationById named query from immutable module riffdb_better_auth_core.",
+      "description": "Execute the exact FindVerificationById named query from immutable module better_auth_core.",
       "input_schema": {
         "$schema": "https://json-schema.org/draft/2020-12/schema",
         "additionalProperties": false,
@@ -10669,8 +10689,8 @@
         ],
         "type": "object"
       },
-      "module_hash": "31a64e16b850846690adaafc59eb66d6cb2e9e9a6650ca91a1758e55fd4acb29",
-      "name": "riffdb_better_auth_core_find_verification_by_id",
+      "module_hash": "1a24801ae1c13dc879c09f38d3d74de138611f374e5998231ef598958541c199",
+      "name": "better_auth_core_find_verification_by_id",
       "operation_name": "FindVerificationById",
       "result_schema": {
         "$schema": "https://json-schema.org/draft/2020-12/schema",
@@ -10750,7 +10770,7 @@
         "openWorldHint": false,
         "readOnlyHint": true
       },
-      "description": "Execute the exact FindVerificationsByIdentifier named query from immutable module riffdb_better_auth_core.",
+      "description": "Execute the exact FindVerificationsByIdentifier named query from immutable module better_auth_core.",
       "input_schema": {
         "$schema": "https://json-schema.org/draft/2020-12/schema",
         "additionalProperties": false,
@@ -10781,8 +10801,8 @@
         ],
         "type": "object"
       },
-      "module_hash": "31a64e16b850846690adaafc59eb66d6cb2e9e9a6650ca91a1758e55fd4acb29",
-      "name": "riffdb_better_auth_core_find_verifications_by_identifier",
+      "module_hash": "1a24801ae1c13dc879c09f38d3d74de138611f374e5998231ef598958541c199",
+      "name": "better_auth_core_find_verifications_by_identifier",
       "operation_name": "FindVerificationsByIdentifier",
       "result_schema": {
         "$schema": "https://json-schema.org/draft/2020-12/schema",
@@ -10855,7 +10875,7 @@
         "openWorldHint": false,
         "readOnlyHint": true
       },
-      "description": "Execute the exact AdminUsersAllEmailAsc named query from immutable module riffdb_better_auth_core.",
+      "description": "Execute the exact AdminUsersAllEmailAsc named query from immutable module better_auth_core.",
       "input_schema": {
         "$schema": "https://json-schema.org/draft/2020-12/schema",
         "additionalProperties": false,
@@ -10898,7 +10918,7 @@
           "openWorldHint": false,
           "readOnlyHint": true
         },
-        "description": "Executes read-only RiffDB named query riffdb/better_auth_core_admin_users_all_email_asc (inputs: limit, minimum_email, offset, organization_id, user_id; outcomes: Found).",
+        "description": "Executes read-only RiffDB named query better/auth_core_admin_users_all_email_asc (inputs: limit, minimum_email, offset, organization_id, user_id; outcomes: Found).",
         "inputSchema": {
           "$schema": "https://json-schema.org/draft/2020-12/schema",
           "additionalProperties": false,
@@ -10934,7 +10954,7 @@
           ],
           "type": "object"
         },
-        "name": "riffdb_better_auth_core_admin_users_all_email_asc",
+        "name": "better_auth_core_admin_users_all_email_asc",
         "outputSchema": {
           "$schema": "https://json-schema.org/draft/2020-12/schema",
           "oneOf": [
@@ -11023,10 +11043,10 @@
           ],
           "type": "object"
         },
-        "title": "Query riffdb/better_auth_core_admin_users_all_email_asc"
+        "title": "Query better/auth_core_admin_users_all_email_asc"
       },
-      "module_hash": "31a64e16b850846690adaafc59eb66d6cb2e9e9a6650ca91a1758e55fd4acb29",
-      "name": "riffdb_better_auth_core_admin_users_all_email_asc",
+      "module_hash": "1a24801ae1c13dc879c09f38d3d74de138611f374e5998231ef598958541c199",
+      "name": "better_auth_core_admin_users_all_email_asc",
       "operation_name": "AdminUsersAllEmailAsc",
       "result_schema": {
         "$schema": "https://json-schema.org/draft/2020-12/schema",
@@ -11125,7 +11145,7 @@
         "openWorldHint": false,
         "readOnlyHint": true
       },
-      "description": "Execute the exact AdminUsersContainsAsc named query from immutable module riffdb_better_auth_core.",
+      "description": "Execute the exact AdminUsersContainsAsc named query from immutable module better_auth_core.",
       "input_schema": {
         "$schema": "https://json-schema.org/draft/2020-12/schema",
         "additionalProperties": false,
@@ -11168,7 +11188,7 @@
           "openWorldHint": false,
           "readOnlyHint": true
         },
-        "description": "Executes read-only RiffDB named query riffdb/better_auth_core_admin_users_contains_asc (inputs: limit, needle, offset, organization_id, user_id; outcomes: Found).",
+        "description": "Executes read-only RiffDB named query better/auth_core_admin_users_contains_asc (inputs: limit, needle, offset, organization_id, user_id; outcomes: Found).",
         "inputSchema": {
           "$schema": "https://json-schema.org/draft/2020-12/schema",
           "additionalProperties": false,
@@ -11204,7 +11224,7 @@
           ],
           "type": "object"
         },
-        "name": "riffdb_better_auth_core_admin_users_contains_asc",
+        "name": "better_auth_core_admin_users_contains_asc",
         "outputSchema": {
           "$schema": "https://json-schema.org/draft/2020-12/schema",
           "oneOf": [
@@ -11293,10 +11313,10 @@
           ],
           "type": "object"
         },
-        "title": "Query riffdb/better_auth_core_admin_users_contains_asc"
+        "title": "Query better/auth_core_admin_users_contains_asc"
       },
-      "module_hash": "31a64e16b850846690adaafc59eb66d6cb2e9e9a6650ca91a1758e55fd4acb29",
-      "name": "riffdb_better_auth_core_admin_users_contains_asc",
+      "module_hash": "1a24801ae1c13dc879c09f38d3d74de138611f374e5998231ef598958541c199",
+      "name": "better_auth_core_admin_users_contains_asc",
       "operation_name": "AdminUsersContainsAsc",
       "result_schema": {
         "$schema": "https://json-schema.org/draft/2020-12/schema",
@@ -11395,7 +11415,7 @@
         "openWorldHint": false,
         "readOnlyHint": true
       },
-      "description": "Execute the exact AdminUsersContainsDesc named query from immutable module riffdb_better_auth_core.",
+      "description": "Execute the exact AdminUsersContainsDesc named query from immutable module better_auth_core.",
       "input_schema": {
         "$schema": "https://json-schema.org/draft/2020-12/schema",
         "additionalProperties": false,
@@ -11438,7 +11458,7 @@
           "openWorldHint": false,
           "readOnlyHint": true
         },
-        "description": "Executes read-only RiffDB named query riffdb/better_auth_core_admin_users_contains_desc (inputs: limit, needle, offset, organization_id, user_id; outcomes: Found).",
+        "description": "Executes read-only RiffDB named query better/auth_core_admin_users_contains_desc (inputs: limit, needle, offset, organization_id, user_id; outcomes: Found).",
         "inputSchema": {
           "$schema": "https://json-schema.org/draft/2020-12/schema",
           "additionalProperties": false,
@@ -11474,7 +11494,7 @@
           ],
           "type": "object"
         },
-        "name": "riffdb_better_auth_core_admin_users_contains_desc",
+        "name": "better_auth_core_admin_users_contains_desc",
         "outputSchema": {
           "$schema": "https://json-schema.org/draft/2020-12/schema",
           "oneOf": [
@@ -11563,10 +11583,10 @@
           ],
           "type": "object"
         },
-        "title": "Query riffdb/better_auth_core_admin_users_contains_desc"
+        "title": "Query better/auth_core_admin_users_contains_desc"
       },
-      "module_hash": "31a64e16b850846690adaafc59eb66d6cb2e9e9a6650ca91a1758e55fd4acb29",
-      "name": "riffdb_better_auth_core_admin_users_contains_desc",
+      "module_hash": "1a24801ae1c13dc879c09f38d3d74de138611f374e5998231ef598958541c199",
+      "name": "better_auth_core_admin_users_contains_desc",
       "operation_name": "AdminUsersContainsDesc",
       "result_schema": {
         "$schema": "https://json-schema.org/draft/2020-12/schema",
@@ -11665,7 +11685,7 @@
         "openWorldHint": false,
         "readOnlyHint": true
       },
-      "description": "Execute the exact AdminUsersEmailContainsCreatedDesc named query from immutable module riffdb_better_auth_core.",
+      "description": "Execute the exact AdminUsersEmailContainsCreatedDesc named query from immutable module better_auth_core.",
       "input_schema": {
         "$schema": "https://json-schema.org/draft/2020-12/schema",
         "additionalProperties": false,
@@ -11708,7 +11728,7 @@
           "openWorldHint": false,
           "readOnlyHint": true
         },
-        "description": "Executes read-only RiffDB named query riffdb/better_auth_core_admin_users_email_contains_created_desc (inputs: limit, needle, offset, organization_id, user_id; outcomes: Found).",
+        "description": "Executes read-only RiffDB named query better/auth_core_admin_users_email_contains_created_desc (inputs: limit, needle, offset, organization_id, user_id; outcomes: Found).",
         "inputSchema": {
           "$schema": "https://json-schema.org/draft/2020-12/schema",
           "additionalProperties": false,
@@ -11744,7 +11764,7 @@
           ],
           "type": "object"
         },
-        "name": "riffdb_better_auth_core_admin_users_email_contains_created_desc",
+        "name": "better_auth_core_admin_users_email_contains_created_desc",
         "outputSchema": {
           "$schema": "https://json-schema.org/draft/2020-12/schema",
           "oneOf": [
@@ -11833,10 +11853,10 @@
           ],
           "type": "object"
         },
-        "title": "Query riffdb/better_auth_core_admin_users_email_contains_created_desc"
+        "title": "Query better/auth_core_admin_users_email_contains_created_desc"
       },
-      "module_hash": "31a64e16b850846690adaafc59eb66d6cb2e9e9a6650ca91a1758e55fd4acb29",
-      "name": "riffdb_better_auth_core_admin_users_email_contains_created_desc",
+      "module_hash": "1a24801ae1c13dc879c09f38d3d74de138611f374e5998231ef598958541c199",
+      "name": "better_auth_core_admin_users_email_contains_created_desc",
       "operation_name": "AdminUsersEmailContainsCreatedDesc",
       "result_schema": {
         "$schema": "https://json-schema.org/draft/2020-12/schema",
@@ -11935,7 +11955,7 @@
         "openWorldHint": false,
         "readOnlyHint": true
       },
-      "description": "Execute the exact AdminUsersEmailContainsImageAsc named query from immutable module riffdb_better_auth_core.",
+      "description": "Execute the exact AdminUsersEmailContainsImageAsc named query from immutable module better_auth_core.",
       "input_schema": {
         "$schema": "https://json-schema.org/draft/2020-12/schema",
         "additionalProperties": false,
@@ -11978,7 +11998,7 @@
           "openWorldHint": false,
           "readOnlyHint": true
         },
-        "description": "Executes read-only RiffDB named query riffdb/better_auth_core_admin_users_email_contains_image_asc (inputs: limit, needle, offset, organization_id, user_id; outcomes: Found).",
+        "description": "Executes read-only RiffDB named query better/auth_core_admin_users_email_contains_image_asc (inputs: limit, needle, offset, organization_id, user_id; outcomes: Found).",
         "inputSchema": {
           "$schema": "https://json-schema.org/draft/2020-12/schema",
           "additionalProperties": false,
@@ -12014,7 +12034,7 @@
           ],
           "type": "object"
         },
-        "name": "riffdb_better_auth_core_admin_users_email_contains_image_asc",
+        "name": "better_auth_core_admin_users_email_contains_image_asc",
         "outputSchema": {
           "$schema": "https://json-schema.org/draft/2020-12/schema",
           "oneOf": [
@@ -12103,10 +12123,10 @@
           ],
           "type": "object"
         },
-        "title": "Query riffdb/better_auth_core_admin_users_email_contains_image_asc"
+        "title": "Query better/auth_core_admin_users_email_contains_image_asc"
       },
-      "module_hash": "31a64e16b850846690adaafc59eb66d6cb2e9e9a6650ca91a1758e55fd4acb29",
-      "name": "riffdb_better_auth_core_admin_users_email_contains_image_asc",
+      "module_hash": "1a24801ae1c13dc879c09f38d3d74de138611f374e5998231ef598958541c199",
+      "name": "better_auth_core_admin_users_email_contains_image_asc",
       "operation_name": "AdminUsersEmailContainsImageAsc",
       "result_schema": {
         "$schema": "https://json-schema.org/draft/2020-12/schema",
@@ -12205,7 +12225,7 @@
         "openWorldHint": false,
         "readOnlyHint": true
       },
-      "description": "Execute the exact AdminUsersEndsWithAsc named query from immutable module riffdb_better_auth_core.",
+      "description": "Execute the exact AdminUsersEndsWithAsc named query from immutable module better_auth_core.",
       "input_schema": {
         "$schema": "https://json-schema.org/draft/2020-12/schema",
         "additionalProperties": false,
@@ -12248,7 +12268,7 @@
           "openWorldHint": false,
           "readOnlyHint": true
         },
-        "description": "Executes read-only RiffDB named query riffdb/better_auth_core_admin_users_ends_with_asc (inputs: limit, needle, offset, organization_id, user_id; outcomes: Found).",
+        "description": "Executes read-only RiffDB named query better/auth_core_admin_users_ends_with_asc (inputs: limit, needle, offset, organization_id, user_id; outcomes: Found).",
         "inputSchema": {
           "$schema": "https://json-schema.org/draft/2020-12/schema",
           "additionalProperties": false,
@@ -12284,7 +12304,7 @@
           ],
           "type": "object"
         },
-        "name": "riffdb_better_auth_core_admin_users_ends_with_asc",
+        "name": "better_auth_core_admin_users_ends_with_asc",
         "outputSchema": {
           "$schema": "https://json-schema.org/draft/2020-12/schema",
           "oneOf": [
@@ -12373,10 +12393,10 @@
           ],
           "type": "object"
         },
-        "title": "Query riffdb/better_auth_core_admin_users_ends_with_asc"
+        "title": "Query better/auth_core_admin_users_ends_with_asc"
       },
-      "module_hash": "31a64e16b850846690adaafc59eb66d6cb2e9e9a6650ca91a1758e55fd4acb29",
-      "name": "riffdb_better_auth_core_admin_users_ends_with_asc",
+      "module_hash": "1a24801ae1c13dc879c09f38d3d74de138611f374e5998231ef598958541c199",
+      "name": "better_auth_core_admin_users_ends_with_asc",
       "operation_name": "AdminUsersEndsWithAsc",
       "result_schema": {
         "$schema": "https://json-schema.org/draft/2020-12/schema",
@@ -12475,7 +12495,7 @@
         "openWorldHint": false,
         "readOnlyHint": true
       },
-      "description": "Execute the exact AdminUsersEndsWithDesc named query from immutable module riffdb_better_auth_core.",
+      "description": "Execute the exact AdminUsersEndsWithDesc named query from immutable module better_auth_core.",
       "input_schema": {
         "$schema": "https://json-schema.org/draft/2020-12/schema",
         "additionalProperties": false,
@@ -12518,7 +12538,7 @@
           "openWorldHint": false,
           "readOnlyHint": true
         },
-        "description": "Executes read-only RiffDB named query riffdb/better_auth_core_admin_users_ends_with_desc (inputs: limit, needle, offset, organization_id, user_id; outcomes: Found).",
+        "description": "Executes read-only RiffDB named query better/auth_core_admin_users_ends_with_desc (inputs: limit, needle, offset, organization_id, user_id; outcomes: Found).",
         "inputSchema": {
           "$schema": "https://json-schema.org/draft/2020-12/schema",
           "additionalProperties": false,
@@ -12554,7 +12574,7 @@
           ],
           "type": "object"
         },
-        "name": "riffdb_better_auth_core_admin_users_ends_with_desc",
+        "name": "better_auth_core_admin_users_ends_with_desc",
         "outputSchema": {
           "$schema": "https://json-schema.org/draft/2020-12/schema",
           "oneOf": [
@@ -12643,10 +12663,10 @@
           ],
           "type": "object"
         },
-        "title": "Query riffdb/better_auth_core_admin_users_ends_with_desc"
+        "title": "Query better/auth_core_admin_users_ends_with_desc"
       },
-      "module_hash": "31a64e16b850846690adaafc59eb66d6cb2e9e9a6650ca91a1758e55fd4acb29",
-      "name": "riffdb_better_auth_core_admin_users_ends_with_desc",
+      "module_hash": "1a24801ae1c13dc879c09f38d3d74de138611f374e5998231ef598958541c199",
+      "name": "better_auth_core_admin_users_ends_with_desc",
       "operation_name": "AdminUsersEndsWithDesc",
       "result_schema": {
         "$schema": "https://json-schema.org/draft/2020-12/schema",
@@ -12745,7 +12765,7 @@
         "openWorldHint": false,
         "readOnlyHint": true
       },
-      "description": "Execute the exact AdminUsersStartsWithAsc named query from immutable module riffdb_better_auth_core.",
+      "description": "Execute the exact AdminUsersStartsWithAsc named query from immutable module better_auth_core.",
       "input_schema": {
         "$schema": "https://json-schema.org/draft/2020-12/schema",
         "additionalProperties": false,
@@ -12788,7 +12808,7 @@
           "openWorldHint": false,
           "readOnlyHint": true
         },
-        "description": "Executes read-only RiffDB named query riffdb/better_auth_core_admin_users_starts_with_asc (inputs: limit, needle, offset, organization_id, user_id; outcomes: Found).",
+        "description": "Executes read-only RiffDB named query better/auth_core_admin_users_starts_with_asc (inputs: limit, needle, offset, organization_id, user_id; outcomes: Found).",
         "inputSchema": {
           "$schema": "https://json-schema.org/draft/2020-12/schema",
           "additionalProperties": false,
@@ -12824,7 +12844,7 @@
           ],
           "type": "object"
         },
-        "name": "riffdb_better_auth_core_admin_users_starts_with_asc",
+        "name": "better_auth_core_admin_users_starts_with_asc",
         "outputSchema": {
           "$schema": "https://json-schema.org/draft/2020-12/schema",
           "oneOf": [
@@ -12913,10 +12933,10 @@
           ],
           "type": "object"
         },
-        "title": "Query riffdb/better_auth_core_admin_users_starts_with_asc"
+        "title": "Query better/auth_core_admin_users_starts_with_asc"
       },
-      "module_hash": "31a64e16b850846690adaafc59eb66d6cb2e9e9a6650ca91a1758e55fd4acb29",
-      "name": "riffdb_better_auth_core_admin_users_starts_with_asc",
+      "module_hash": "1a24801ae1c13dc879c09f38d3d74de138611f374e5998231ef598958541c199",
+      "name": "better_auth_core_admin_users_starts_with_asc",
       "operation_name": "AdminUsersStartsWithAsc",
       "result_schema": {
         "$schema": "https://json-schema.org/draft/2020-12/schema",
@@ -13015,7 +13035,7 @@
         "openWorldHint": false,
         "readOnlyHint": true
       },
-      "description": "Execute the exact AdminUsersStartsWithDesc named query from immutable module riffdb_better_auth_core.",
+      "description": "Execute the exact AdminUsersStartsWithDesc named query from immutable module better_auth_core.",
       "input_schema": {
         "$schema": "https://json-schema.org/draft/2020-12/schema",
         "additionalProperties": false,
@@ -13058,7 +13078,7 @@
           "openWorldHint": false,
           "readOnlyHint": true
         },
-        "description": "Executes read-only RiffDB named query riffdb/better_auth_core_admin_users_starts_with_desc (inputs: limit, needle, offset, organization_id, user_id; outcomes: Found).",
+        "description": "Executes read-only RiffDB named query better/auth_core_admin_users_starts_with_desc (inputs: limit, needle, offset, organization_id, user_id; outcomes: Found).",
         "inputSchema": {
           "$schema": "https://json-schema.org/draft/2020-12/schema",
           "additionalProperties": false,
@@ -13094,7 +13114,7 @@
           ],
           "type": "object"
         },
-        "name": "riffdb_better_auth_core_admin_users_starts_with_desc",
+        "name": "better_auth_core_admin_users_starts_with_desc",
         "outputSchema": {
           "$schema": "https://json-schema.org/draft/2020-12/schema",
           "oneOf": [
@@ -13183,10 +13203,10 @@
           ],
           "type": "object"
         },
-        "title": "Query riffdb/better_auth_core_admin_users_starts_with_desc"
+        "title": "Query better/auth_core_admin_users_starts_with_desc"
       },
-      "module_hash": "31a64e16b850846690adaafc59eb66d6cb2e9e9a6650ca91a1758e55fd4acb29",
-      "name": "riffdb_better_auth_core_admin_users_starts_with_desc",
+      "module_hash": "1a24801ae1c13dc879c09f38d3d74de138611f374e5998231ef598958541c199",
+      "name": "better_auth_core_admin_users_starts_with_desc",
       "operation_name": "AdminUsersStartsWithDesc",
       "result_schema": {
         "$schema": "https://json-schema.org/draft/2020-12/schema",
@@ -13285,7 +13305,7 @@
         "openWorldHint": false,
         "readOnlyHint": true
       },
-      "description": "Execute the exact FindExpiredVerificationIds named query from immutable module riffdb_better_auth_core.",
+      "description": "Execute the exact FindExpiredVerificationIds named query from immutable module better_auth_core.",
       "input_schema": {
         "$schema": "https://json-schema.org/draft/2020-12/schema",
         "additionalProperties": false,
@@ -13324,7 +13344,7 @@
           "openWorldHint": false,
           "readOnlyHint": true
         },
-        "description": "Executes read-only RiffDB named query riffdb/better_auth_core_find_expired_verification_ids (inputs: after, expires_before, organization_id; outcomes: Found).",
+        "description": "Executes read-only RiffDB named query better/auth_core_find_expired_verification_ids (inputs: after, expires_before, organization_id; outcomes: Found).",
         "inputSchema": {
           "$schema": "https://json-schema.org/draft/2020-12/schema",
           "additionalProperties": false,
@@ -13356,7 +13376,7 @@
           "type": "object",
           "x-riffdb-continuationParameter": "after"
         },
-        "name": "riffdb_better_auth_core_find_expired_verification_ids",
+        "name": "better_auth_core_find_expired_verification_ids",
         "outputSchema": {
           "$schema": "https://json-schema.org/draft/2020-12/schema",
           "additionalProperties": false,
@@ -13364,6 +13384,13 @@
             "page": {
               "additionalProperties": false,
               "properties": {
+                "disposition": {
+                  "enum": [
+                    "page",
+                    "bounded_progress"
+                  ],
+                  "type": "string"
+                },
                 "next_cursor": {
                   "anyOf": [
                     {
@@ -13379,7 +13406,8 @@
                 }
               },
               "required": [
-                "next_cursor"
+                "next_cursor",
+                "disposition"
               ],
               "type": "object"
             },
@@ -13425,10 +13453,10 @@
           "type": "object",
           "x-riffdb-resultProfile": "paginated-envelope-v1"
         },
-        "title": "Query riffdb/better_auth_core_find_expired_verification_ids"
+        "title": "Query better/auth_core_find_expired_verification_ids"
       },
-      "module_hash": "31a64e16b850846690adaafc59eb66d6cb2e9e9a6650ca91a1758e55fd4acb29",
-      "name": "riffdb_better_auth_core_find_expired_verification_ids",
+      "module_hash": "1a24801ae1c13dc879c09f38d3d74de138611f374e5998231ef598958541c199",
+      "name": "better_auth_core_find_expired_verification_ids",
       "operation_name": "FindExpiredVerificationIds",
       "result_schema": {
         "$schema": "https://json-schema.org/draft/2020-12/schema",
@@ -13437,6 +13465,13 @@
           "page": {
             "additionalProperties": false,
             "properties": {
+              "disposition": {
+                "enum": [
+                  "page",
+                  "bounded_progress"
+                ],
+                "type": "string"
+              },
               "next_cursor": {
                 "anyOf": [
                   {
@@ -13452,7 +13487,8 @@
               }
             },
             "required": [
-              "next_cursor"
+              "next_cursor",
+              "disposition"
             ],
             "type": "object"
           },
@@ -13507,7 +13543,7 @@
         "openWorldHint": false,
         "readOnlyHint": true
       },
-      "description": "Execute the exact FindUserByEmail named query from immutable module riffdb_better_auth_core.",
+      "description": "Execute the exact FindUserByEmail named query from immutable module better_auth_core.",
       "input_schema": {
         "$schema": "https://json-schema.org/draft/2020-12/schema",
         "additionalProperties": false,
@@ -13532,7 +13568,7 @@
           "openWorldHint": false,
           "readOnlyHint": true
         },
-        "description": "Executes read-only RiffDB named query riffdb/better_auth_core_find_user_by_email (inputs: email, organization_id; outcomes: Found).",
+        "description": "Executes read-only RiffDB named query better/auth_core_find_user_by_email (inputs: email, organization_id; outcomes: Found).",
         "inputSchema": {
           "$schema": "https://json-schema.org/draft/2020-12/schema",
           "additionalProperties": false,
@@ -13550,7 +13586,7 @@
           ],
           "type": "object"
         },
-        "name": "riffdb_better_auth_core_find_user_by_email",
+        "name": "better_auth_core_find_user_by_email",
         "outputSchema": {
           "$schema": "https://json-schema.org/draft/2020-12/schema",
           "oneOf": [
@@ -13622,10 +13658,10 @@
           ],
           "type": "object"
         },
-        "title": "Query riffdb/better_auth_core_find_user_by_email"
+        "title": "Query better/auth_core_find_user_by_email"
       },
-      "module_hash": "31a64e16b850846690adaafc59eb66d6cb2e9e9a6650ca91a1758e55fd4acb29",
-      "name": "riffdb_better_auth_core_find_user_by_email",
+      "module_hash": "1a24801ae1c13dc879c09f38d3d74de138611f374e5998231ef598958541c199",
+      "name": "better_auth_core_find_user_by_email",
       "operation_name": "FindUserByEmail",
       "result_schema": {
         "$schema": "https://json-schema.org/draft/2020-12/schema",
@@ -13707,7 +13743,7 @@
         "openWorldHint": false,
         "readOnlyHint": true
       },
-      "description": "Execute the exact FindUserById named query from immutable module riffdb_better_auth_core.",
+      "description": "Execute the exact FindUserById named query from immutable module better_auth_core.",
       "input_schema": {
         "$schema": "https://json-schema.org/draft/2020-12/schema",
         "additionalProperties": false,
@@ -13732,7 +13768,7 @@
           "openWorldHint": false,
           "readOnlyHint": true
         },
-        "description": "Executes read-only RiffDB named query riffdb/better_auth_core_find_user_by_id (inputs: id, organization_id; outcomes: Found, Missing).",
+        "description": "Executes read-only RiffDB named query better/auth_core_find_user_by_id (inputs: id, organization_id; outcomes: Found, Missing).",
         "inputSchema": {
           "$schema": "https://json-schema.org/draft/2020-12/schema",
           "additionalProperties": false,
@@ -13750,7 +13786,7 @@
           ],
           "type": "object"
         },
-        "name": "riffdb_better_auth_core_find_user_by_id",
+        "name": "better_auth_core_find_user_by_id",
         "outputSchema": {
           "$schema": "https://json-schema.org/draft/2020-12/schema",
           "oneOf": [
@@ -13831,10 +13867,10 @@
           ],
           "type": "object"
         },
-        "title": "Query riffdb/better_auth_core_find_user_by_id"
+        "title": "Query better/auth_core_find_user_by_id"
       },
-      "module_hash": "31a64e16b850846690adaafc59eb66d6cb2e9e9a6650ca91a1758e55fd4acb29",
-      "name": "riffdb_better_auth_core_find_user_by_id",
+      "module_hash": "1a24801ae1c13dc879c09f38d3d74de138611f374e5998231ef598958541c199",
+      "name": "better_auth_core_find_user_by_id",
       "operation_name": "FindUserById",
       "result_schema": {
         "$schema": "https://json-schema.org/draft/2020-12/schema",

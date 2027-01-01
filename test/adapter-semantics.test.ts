@@ -709,6 +709,112 @@ describe("compiled transaction dispatch", () => {
     expect(transport.queryLog).toEqual([]);
   });
 
+  it("supports Better Auth 1.7.32 bounded verification cleanup and pre-consume stale cleanup", async () => {
+    const transport = new FakeRiffDBApplicationTransport();
+    const adapter = createAdapter(transport);
+    const now = new Date();
+    const stale = {
+      id: crypto.randomUUID(),
+      identifier: "reset-password:cleanup-token",
+      value: "user-1",
+      expiresAt: new Date(now.getTime() - 60_000),
+      createdAt: new Date(now.getTime() - 120_000),
+      updatedAt: new Date(now.getTime() - 120_000),
+    };
+    const active = {
+      id: crypto.randomUUID(),
+      identifier: "reset-password:cleanup-token",
+      value: "user-1",
+      expiresAt: new Date(now.getTime() + 60_000),
+      createdAt: new Date(now.getTime() - 30_000),
+      updatedAt: new Date(now.getTime() - 30_000),
+    };
+    const otherExpired = {
+      id: crypto.randomUUID(),
+      identifier: "reset-password:other-expired",
+      value: "user-2",
+      expiresAt: new Date(now.getTime() - 30_000),
+      createdAt: new Date(now.getTime() - 90_000),
+      updatedAt: new Date(now.getTime() - 90_000),
+    };
+    for (const row of [stale, active, otherExpired]) {
+      await adapter.create({ model: "verification", data: row, forceAllowId: true });
+    }
+
+    await expect(
+      adapter.findMany({
+        model: "verification",
+        where: [{ field: "expiresAt", value: now, operator: "lt" }],
+      }),
+    ).resolves.toMatchObject([{ id: stale.id }, { id: otherExpired.id }]);
+
+    await expect(
+      adapter.findMany({
+        model: "verification",
+        where: [
+          { field: "identifier", value: stale.identifier },
+          { field: "expiresAt", value: now, operator: "lt" },
+        ],
+      }),
+    ).resolves.toMatchObject([{ id: stale.id, identifier: stale.identifier }]);
+
+    await expect(
+      adapter.deleteMany({
+        model: "verification",
+        where: [
+          { field: "identifier", value: stale.identifier },
+          { field: "expiresAt", value: now, operator: "lt" },
+        ],
+      }),
+    ).resolves.toBe(1);
+
+    const priorActive = {
+      id: crypto.randomUUID(),
+      identifier: active.identifier,
+      value: "user-1",
+      expiresAt: new Date(now.getTime() + 60_000),
+      createdAt: new Date(active.createdAt.getTime() - 5_000),
+      updatedAt: new Date(active.createdAt.getTime() - 5_000),
+    };
+    await adapter.create({ model: "verification", data: priorActive, forceAllowId: true });
+
+    await expect(
+      adapter.transaction(async (trx) => {
+        await trx.deleteMany({
+          model: "verification",
+          where: [
+            { field: "identifier", value: active.identifier },
+            { field: "id", value: active.id, operator: "ne" },
+            { field: "createdAt", value: active.createdAt, operator: "lte" },
+          ],
+        });
+      }),
+    ).rejects.toMatchObject({ code: "unsupported_transaction_shape" });
+
+    const consumed = await adapter.transaction(async (trx) => {
+      await trx.deleteMany({
+        model: "verification",
+        where: [
+          { field: "identifier", value: active.identifier },
+          { field: "id", value: active.id, operator: "ne" },
+          { field: "createdAt", value: active.createdAt, operator: "lte" },
+        ],
+      });
+      return trx.consumeOne!({
+        model: "verification",
+        where: [{ field: "id", value: active.id }],
+      });
+    });
+    expect(consumed).toMatchObject({ id: active.id, identifier: active.identifier });
+    await expect(
+      adapter.findMany({
+        model: "verification",
+        where: [{ field: "identifier", value: active.identifier }],
+        limit: 10,
+      }),
+    ).resolves.toEqual([]);
+  });
+
   it("rejects secret-bearing Better Auth debug logging and unreviewed versions", () => {
     const transport = new FakeRiffDBApplicationTransport();
     expect(() =>
@@ -719,9 +825,12 @@ describe("compiled transaction dispatch", () => {
         debugLogs: true,
       }),
     ).toThrow(expect.objectContaining({ code: "invalid_configuration" }));
-    expect(() => assertSupportedBetterAuthInstallation("1.7.18")).not.toThrow();
-    expect(() => assertSupportedBetterAuthInstallation("1.7.19")).not.toThrow();
-    expect(() => assertSupportedBetterAuthInstallation("1.7.25")).not.toThrow();
+    expect(() => assertSupportedBetterAuthInstallation("1.7.32")).not.toThrow();
+    expect(() => assertSupportedBetterAuthInstallation("1.7.33")).not.toThrow();
+    expect(() => assertSupportedBetterAuthInstallation("1.7.40")).not.toThrow();
+    expect(() => assertSupportedBetterAuthInstallation("1.7.31")).toThrow(
+      expect.objectContaining({ code: "invalid_configuration" }),
+    );
     expect(() => assertSupportedBetterAuthInstallation("1.6.30")).toThrow(
       expect.objectContaining({ code: "invalid_configuration" }),
     );

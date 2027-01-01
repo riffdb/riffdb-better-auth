@@ -3,7 +3,7 @@
 An external Better Auth database adapter for RiffDB.
 
 Status: core and compiled runtime profiles are implemented for Better Auth
-`~1.7.18` (`1.7.18+` in the `1.7.x` line). The default core profile, a custom-field profile, and an organization
+`~1.7.32` (`1.7.32+` in the `1.7.x` line). The default core profile, a custom-field profile, and an organization
 plus 2FA profile run through Better Auth's official authentication-flow suite
 against a real TLS loopback RiffDB service. The custom-field profile also runs
 the official additional-fields test.
@@ -23,7 +23,7 @@ silently fall back for unknown models, fields, joins, predicates, or plugins.
 
 The default core runtime profile is deliberately exact:
 
-- Better Auth `~1.7.18` (`>=1.7.18 <1.8.0`);
+- Better Auth `~1.7.32` (`>=1.7.32 <1.8.0`);
 - the four default core models and their default field names;
 - UUID identifiers for every model;
 - the reviewed `nextCookies()` integration, with no storage plugins or additional fields; and
@@ -34,7 +34,7 @@ profile requires its own generated contract, named operations, client facade,
 and conformance tests. `materializeRiffDBBetterAuthRuntimeProfile` emits the
 reviewable runtime sources and binding; RiffDB compiles and locks their client.
 Adapter construction also verifies that the resolved
-`better-auth` installation is in the compatible `~1.7.18` range (`1.7.18+` within `1.7.x`); package-manager overrides outside `~1.7.18` do
+`better-auth` installation is in the compatible `~1.7.32` range (`1.7.32+` within `1.7.x`); package-manager overrides outside `~1.7.32` do
 not bypass that runtime check. Secret-bearing Better Auth debug logging is
 rejected rather than forwarded to the factory logger.
 
@@ -224,7 +224,7 @@ With that generation-only config, run the Better Auth CLI version matching the
 pinned runtime:
 
 ```bash
-npx auth@1.7.18 generate --config ./auth.profile.ts --yes
+npx auth@1.7.32 generate --config ./auth.profile.ts --yes
 ```
 
 The output records resolved storage names, field types, required/unique/index
@@ -284,7 +284,7 @@ npm ci --ignore-scripts
 npm run check
 ```
 
-The lock is pinned to `@riffdb/client@0.2.5` and `@riffdb/cli@0.2.5`.
+The lock is pinned to `@riffdb/client@0.3.1` and `@riffdb/cli@0.3.1`.
 
 `npm run check` performs strict type checking, semantic and upstream tests,
 profile-artifact freshness, a production build, and a package dry run.
@@ -298,7 +298,7 @@ npm run test:loopback
 ```
 
 This runs the core, custom-field, and organization/2FA profiles. It requires
-`riffdbd` and `riffdb-driverd` from the RiffDB `0.2.5` release bundle (or a
+`riffdbd` and `riffdb-driverd` from the RiffDB `0.3.1` release bundle (or a
 checkout at the full revision recorded in `.github/riffdb-revision`) on `PATH`.
 `RIFFDB_CLI`, `RIFFDB_SERVER_BIN`, and `RIFFDB_DRIVERD` can also select exact
 local binary paths.

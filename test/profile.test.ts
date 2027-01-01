@@ -12,7 +12,7 @@ import {
 function coreInput(): RiffDBBetterAuthCoreProfileInput {
   return {
     schema: RIFFDB_BETTER_AUTH_PROFILE_SCHEMA,
-    betterAuthVersion: "1.7.18",
+    betterAuthVersion: "1.7.32",
     idGeneration: "uuid",
     plugins: [],
     models: BETTER_AUTH_CORE_MODELS.map((name) => ({
@@ -38,10 +38,10 @@ function expectCode(run: () => unknown, code: UnsupportedBetterAuthProfileError[
 }
 
 describe("defineRiffDBBetterAuthCoreProfile", () => {
-  it("accepts and freezes the exact core-only profile across ~1.7.18 patch releases", () => {
+  it("accepts and freezes the exact core-only profile across ~1.7.32 patch releases", () => {
     const profile = defineRiffDBBetterAuthCoreProfile(coreInput());
 
-    expect(profile.betterAuthVersion).toBe("1.7.18");
+    expect(profile.betterAuthVersion).toBe("1.7.32");
     expect(Object.keys(profile.models)).toEqual(BETTER_AUTH_CORE_MODELS);
     expect(Object.isFrozen(profile)).toBe(true);
     expect(Object.isFrozen(profile.models.user.fields)).toBe(true);
@@ -49,9 +49,9 @@ describe("defineRiffDBBetterAuthCoreProfile", () => {
 
     const patchProfile = defineRiffDBBetterAuthCoreProfile({
       ...coreInput(),
-      betterAuthVersion: "1.7.19",
+      betterAuthVersion: "1.7.33",
     });
-    expect(patchProfile.betterAuthVersion).toBe("1.7.19");
+    expect(patchProfile.betterAuthVersion).toBe("1.7.33");
   });
 
   it("rejects plugins instead of silently creating generic tables", () => {

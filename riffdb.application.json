@@ -16,7 +16,7 @@
   "migrations": [],
   "query_modules": [
     {
-      "name": "riffdb_better_auth_core",
+      "name": "better_auth_core",
       "version": 1,
       "queries": [
         {

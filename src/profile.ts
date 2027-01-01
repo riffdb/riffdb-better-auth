@@ -1,8 +1,8 @@
-export const BETTER_AUTH_PINNED_VERSION = "1.7.18" as const;
-export const BETTER_AUTH_VERSION_RANGE = "~1.7.18" as const;
+export const BETTER_AUTH_PINNED_VERSION = "1.7.32" as const;
+export const BETTER_AUTH_VERSION_RANGE = "~1.7.32" as const;
 export const SUPPORTED_BETTER_AUTH_VERSIONS = Object.freeze([BETTER_AUTH_PINNED_VERSION] as const);
 
-const SUPPORTED_BETTER_AUTH_VERSION_PATTERN = /^1\.7\.(?:1[89]|[2-9]\d|\d{3,})$/u;
+const SUPPORTED_BETTER_AUTH_VERSION_PATTERN = /^1\.7\.(?:3[2-9]|[4-9]\d|\d{3,})$/u;
 
 export function isSupportedBetterAuthVersion(version: unknown): version is string {
   return typeof version === "string" && SUPPORTED_BETTER_AUTH_VERSION_PATTERN.test(version);

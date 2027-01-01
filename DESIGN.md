@@ -7,7 +7,7 @@ generation, adapter method mapping, and Better Auth conformance tests. RiffDB
 owns database semantics, compiled operations, authorization, durability,
 idempotency, and the Rust-backed TypeScript transport.
 
-## Better Auth 1.7.18 method inventory
+## Better Auth 1.7.32 method inventory
 
 The adapter project must cover the current `createAdapterFactory` interface:
 
@@ -41,7 +41,7 @@ The database validates that revision while deleting; a losing delete racer
 returns `null`, and a changed snapshot fails explicitly. Remaining identifier-
 scoped rows use the separate bounded cleanup command.
 
-Better Auth 1.7.18 wraps password reset in a larger transaction. For the
+Better Auth 1.7.32 wraps password reset in a larger transaction. For the
 supported existing-credential graph, `ResetCredentialPassword` consumes the
 recorded verification row and revision-guards the credential password write
 in one compiled command. A stale or missing account leaves the token and
@@ -236,7 +236,7 @@ above provide reviewed extensions. Each addition needs an explicit bounded contr
 
 The loopback conformance run deploys the exact contract and role and connects
 through `riffdb-driverd`. The initial empty `FindUserByEmail` result carries the
-valid application head `0`; `@riffdb/client@0.2.5` preserves it
+valid application head `0`; `@riffdb/client@0.3.1` preserves it
 as `0n`. The adapter does not issue an unrelated warmup write, so the first
 application-visible mutation remains the compiled signup graph.
 

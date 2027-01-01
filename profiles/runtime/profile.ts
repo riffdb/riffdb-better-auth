@@ -4,7 +4,7 @@ import * as bindings from "./src/generated/client.js";
 export default defineRiffDBCompiledProfile({
   plan: {
   "schema": "riffdb.better-auth-profile-plan/v1",
-  "betterAuthVersion": "1.7.18",
+  "betterAuthVersion": "1.7.32",
   "idGeneration": "uuid",
   "name": "BetterAuthRuntime",
   "contract": {

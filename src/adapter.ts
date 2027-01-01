@@ -909,6 +909,10 @@ class CoreDispatcher {
       return window.users.map(this.mapUser);
     }
     if (offset !== undefined && offset !== 0) fail("unsupported_call_shape", `findMany ${model}`);
+    if (model === "account" && exactWhere(where, ["id"]) && sortBy === undefined && limit === 1) {
+      const row = await this.findOne("account", where!);
+      return row === null ? [] : [row];
+    }
     if (model === "account" && exactWhere(where, ["userId"]) && sortBy === undefined) {
       if (limit > 100) fail("result_bound_exceeded", "findMany account");
       const result = await this.client.findAccountsByUserId({
@@ -925,6 +929,15 @@ class CoreDispatcher {
         account_id: whereValue(where!, "accountId", "findMany provider account"),
         provider_id: whereValue(where!, "providerId", "findMany provider account") });
       return result.value.accounts.map(this.mapAccount);
+    }
+    if (
+      model === "session" &&
+      (exactWhere(where, ["token"]) || exactWhere(where, ["id"])) &&
+      sortBy === undefined &&
+      limit === 1
+    ) {
+      const row = await this.findOne("session", where!);
+      return row === null ? [] : [row];
     }
     if (model === "session" && exactWhere(where, ["userId"]) && sortBy === undefined) {
       const result = await this.client.findSessionsByUserId({
@@ -978,6 +991,15 @@ class CoreDispatcher {
     }
     if (
       model === "verification" &&
+      exactWhere(where, ["id"]) &&
+      sortBy === undefined &&
+      limit === 1
+    ) {
+      const row = await this.findOne("verification", where!);
+      return row === null ? [] : [row];
+    }
+    if (
+      model === "verification" &&
       exactWhere(where, ["identifier"]) &&
       sortBy?.field === "createdAt" &&
       sortBy.direction === "desc" &&
@@ -1000,6 +1022,47 @@ class CoreDispatcher {
       });
       if (result.nextCursor !== undefined) fail("result_bound_exceeded", "findMany verification");
       return result.value.verifications.slice(0, limit).map(this.mapVerification);
+    }
+    if (
+      model === "verification" &&
+      exactWhereShape(where, [{ field: "expiresAt", operator: "lt" }]) &&
+      sortBy === undefined
+    ) {
+      const result = await this.client.findExpiredVerificationIds({
+        organization_id: this.organizationId,
+        expires_before: toTimestamp(
+          whereDate(where!, "expiresAt", "findMany expired verification"),
+        ),
+        after: null,
+      });
+      if (result.nextCursor !== undefined) {
+        fail("result_bound_exceeded", "findMany expired verification");
+      }
+      return result.value.verifications
+        .slice(0, limit)
+        .map((row) => ({ id: row.verification_id }));
+    }
+    if (
+      model === "verification" &&
+      exactWhereShape(where, [
+        { field: "identifier", operator: "eq" },
+        { field: "expiresAt", operator: "lt" },
+      ]) &&
+      sortBy === undefined
+    ) {
+      const expiresBefore = whereDate(where!, "expiresAt", "findMany expired verification");
+      const result = await this.client.findVerificationsByIdentifier({
+        organization_id: this.organizationId,
+        identifier: whereValue(where!, "identifier", "findMany expired verification"),
+        after: null,
+      });
+      if (result.nextCursor !== undefined) {
+        fail("result_bound_exceeded", "findMany expired verification");
+      }
+      return result.value.verifications
+        .filter((row) => fromTimestamp(row.expires_at).getTime() < expiresBefore.getTime())
+        .slice(0, limit)
+        .map(this.mapVerification);
     }
     return fail("unsupported_call_shape", `findMany ${model}`);
   }
@@ -1233,6 +1296,25 @@ class CoreDispatcher {
       });
       requireOutcome(deleted, "deleteMany expired verification", "VerificationDeleted");
       return ids.length;
+    }
+    if (
+      model === "verification" &&
+      exactWhereShape(where, [
+        { field: "identifier", operator: "eq" },
+        { field: "expiresAt", operator: "lt" },
+      ])
+    ) {
+      const rows = await this.findMany("verification", where, 32);
+      if (rows.length === 0) return 0;
+      const deleted = await this.client.deleteVerification({
+        request_id: "",
+        organization_id: this.organizationId,
+        verification_ids: rows.map((row) =>
+          requiredString(row, "id", "deleteMany expired verification"),
+        ),
+      });
+      requireOutcome(deleted, "deleteMany expired verification", "VerificationDeleted");
+      return rows.length;
     }
     if (model !== "verification" || !exactWhere(where, ["identifier"])) {
       return fail("unsupported_call_shape", `deleteMany ${model}`);
@@ -1619,6 +1701,7 @@ class TransactionRecorder {
   private consumedVerification: Record<string, unknown> | null | undefined;
   private verificationDeleteRows: Record<string, unknown>[] | undefined;
   private verificationDeleteIdentifier: string | undefined;
+  private verificationDeleteExcludedId: string | undefined;
   private verificationSnapshot: VerificationSnapshot | null | undefined;
   private passwordReset: { where: CleanedWhere[]; update: RecordValue } | undefined;
   public lostConsume = false;
@@ -1684,6 +1767,43 @@ class TransactionRecorder {
               model !== (this.organizationDeletion.models.length === 0 ? "member" : "invitation") || this.organizationDeletion.models.length >= 2) fail("unsupported_transaction_shape", "organization delete");
           this.organizationDeletion.models.push(model);
           return 0; // The upstream graph ignores these counts; one cascade commits them together.
+        }
+        if (
+          model === "verification" &&
+          exactWhereShape(where, [
+            { field: "identifier", operator: "eq" },
+            { field: "id", operator: "ne" },
+            { field: "createdAt", operator: "lte" },
+          ]) &&
+          !this.consumeAttempted &&
+          this.verificationDeleteRows === undefined
+        ) {
+          const identifier = whereValue(
+            where,
+            "identifier",
+            "transaction deleteMany verification",
+          );
+          const excludedId = whereValue(where, "id", "transaction deleteMany verification");
+          const maxCreatedAt = whereDate(
+            where,
+            "createdAt",
+            "transaction deleteMany verification",
+          );
+          this.verificationDeleteIdentifier = identifier;
+          this.verificationDeleteExcludedId = excludedId;
+          this.verificationDeleteRows = (
+            await this.dispatcher.findMany(
+              "verification",
+              [{ field: "identifier", value: identifier, operator: "eq", connector: "AND", mode: "sensitive" }],
+              32,
+            )
+          ).filter(
+            (row) =>
+              row.id !== excludedId &&
+              requiredDate(row, "createdAt", "transaction deleteMany verification").getTime() <=
+                maxCreatedAt.getTime(),
+          );
+          return this.verificationDeleteRows.length;
         }
         if (
           model !== "verification" ||
@@ -1759,7 +1879,9 @@ class TransactionRecorder {
       if (this.verificationSnapshot == null) return;
       if (
         this.verificationDeleteRows !== undefined && this.consumedVerification !== null &&
-        this.consumedVerification.identifier !== this.verificationDeleteIdentifier
+        (this.consumedVerification.identifier !== this.verificationDeleteIdentifier ||
+          (this.verificationDeleteExcludedId !== undefined &&
+            this.consumedVerification.id !== this.verificationDeleteExcludedId))
       ) {
         fail("unsupported_transaction_shape", "transaction verification consume");
       }

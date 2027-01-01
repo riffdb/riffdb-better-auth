@@ -1,6 +1,6 @@
 {
   "schema": "riffdb.better-auth-profile-plan/v1",
-  "betterAuthVersion": "1.7.18",
+  "betterAuthVersion": "1.7.32",
   "idGeneration": "uuid",
   "name": "BetterAuthOrganizationSecurity",
   "contract": {
