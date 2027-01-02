@@ -1,6 +1,6 @@
 {
   "name": "@riffdb/better-auth",
-  "version": "0.3.1",
+  "version": "0.3.3",
   "description": "A compiled-profile Better Auth adapter for RiffDB",
   "type": "module",
   "exports": {
@@ -54,19 +54,19 @@
     "profiles:runtime": "npm run build && node scripts/runtime-profiles.mjs --write"
   },
   "engines": {
-    "node": ">=22"
+    "node": ">=24"
   },
   "peerDependencies": {
-    "@riffdb/client": "^0.3.1",
+    "@riffdb/client": "^0.3.3",
     "better-auth": "~1.7.32"
   },
   "dependencies": {
-    "@riffdb/client": "^0.3.1"
+    "@riffdb/client": "^0.3.3"
   },
   "devDependencies": {
     "@better-auth/test-utils": "1.7.32",
     "@better-auth/utils": "0.5.3",
-    "@riffdb/cli": "0.3.1",
+    "@riffdb/cli": "0.3.3",
     "@types/node": "26.6.12",
     "better-auth": "1.7.32",
     "next": "16.5.3",

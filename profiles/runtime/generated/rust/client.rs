@@ -7264,7 +7264,7 @@ fn encode_user_entity(value: &User) -> Result<v1::Value, GeneratedCommandError> 
         v1::ValueField { field_id: Some(9), name: String::new(), value: Some(wire_timestamp(&value.updated_at)?) },
         v1::ValueField { field_id: Some(10), name: String::new(), value: Some(wire_bool(value.email_verified)) },
         v1::ValueField { field_id: Some(11), name: String::new(), value: Some(wire_uuid(&value.organization_id)?) },
-        v1::ValueField { field_id: Some(12), name: String::new(), value: Some(match &value.two_factor_enabled.as_ref() { Some(value) => wire_bool(*(value)), None => wire_null() }) },
+        v1::ValueField { field_id: Some(12), name: String::new(), value: Some(match &value.two_factor_enabled.as_ref() { Some(value) => wire_bool(*(*value)), None => wire_null() }) },
     ];
     Ok(v1::Value { kind: Some(WireKind::RecordValue(v1::ValueRecord { fields })) })
 }
@@ -8389,7 +8389,7 @@ impl GeneratedCommand for CreateOAuthUserGraphInput {
             wire_named_field("external_account_id", wire_string(Clone::clone(&self.external_account_id))),
             wire_named_field("user_email_verified", wire_bool(self.user_email_verified)),
             wire_named_field("access_token_expires_at", match &self.access_token_expires_at.as_ref() { Some(value) => wire_timestamp(value)?, None => wire_null() }),
-            wire_named_field("user_two_factor_enabled", match &self.user_two_factor_enabled.as_ref() { Some(value) => wire_bool(*(value)), None => wire_null() }),
+            wire_named_field("user_two_factor_enabled", match &self.user_two_factor_enabled.as_ref() { Some(value) => wire_bool(*(*value)), None => wire_null() }),
             wire_named_field("refresh_token_expires_at", match &self.refresh_token_expires_at.as_ref() { Some(value) => wire_timestamp(value)?, None => wire_null() }),
         ];
         IdempotentCommand::new("CreateOAuthUserGraph", Some(CONTRACT_VERSION), wire_record(fields)).map_err(Into::into)
@@ -8664,7 +8664,7 @@ impl GeneratedCommand for CreateSignupGraphInput {
             wire_named_field("session_user_agent", match &self.session_user_agent.as_ref() { Some(value) => wire_string(Clone::clone(value)), None => wire_null() }),
             wire_named_field("external_account_id", wire_string(Clone::clone(&self.external_account_id))),
             wire_named_field("user_email_verified", wire_bool(self.user_email_verified)),
-            wire_named_field("user_two_factor_enabled", match &self.user_two_factor_enabled.as_ref() { Some(value) => wire_bool(*(value)), None => wire_null() }),
+            wire_named_field("user_two_factor_enabled", match &self.user_two_factor_enabled.as_ref() { Some(value) => wire_bool(*(*value)), None => wire_null() }),
             wire_named_field("session_active_organization_id", match &self.session_active_organization_id.as_ref() { Some(value) => wire_string(Clone::clone(value)), None => wire_null() }),
         ];
         IdempotentCommand::new("CreateSignupGraph", Some(CONTRACT_VERSION), wire_record(fields)).map_err(Into::into)
@@ -8828,7 +8828,7 @@ impl GeneratedCommand for CreateUserInput {
             wire_named_field("updated_at", wire_timestamp(&self.updated_at)?),
             wire_named_field("email_verified", wire_bool(self.email_verified)),
             wire_named_field("organization_id", wire_uuid(&self.organization_id)?),
-            wire_named_field("two_factor_enabled", match &self.two_factor_enabled.as_ref() { Some(value) => wire_bool(*(value)), None => wire_null() }),
+            wire_named_field("two_factor_enabled", match &self.two_factor_enabled.as_ref() { Some(value) => wire_bool(*(*value)), None => wire_null() }),
         ];
         IdempotentCommand::new("CreateUser", Some(CONTRACT_VERSION), wire_record(fields)).map_err(Into::into)
     }
@@ -10775,7 +10775,7 @@ impl GeneratedCommand for UpdateUserInput {
             wire_named_field("email_verified", wire_bool(self.email_verified)),
             wire_named_field("organization_id", wire_uuid(&self.organization_id)?),
             wire_named_field("expected_revision", wire_u64(self.expected_revision)),
-            wire_named_field("two_factor_enabled", match &self.two_factor_enabled.as_ref() { Some(value) => wire_bool(*(value)), None => wire_null() }),
+            wire_named_field("two_factor_enabled", match &self.two_factor_enabled.as_ref() { Some(value) => wire_bool(*(*value)), None => wire_null() }),
         ];
         IdempotentCommand::new("UpdateUser", Some(CONTRACT_VERSION), wire_record(fields)).map_err(Into::into)
     }
